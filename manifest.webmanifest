@@ -1,0 +1,21 @@
+{
+  "name": "온결 메신저",
+  "short_name": "온결",
+  "description": "따뜻하게 이어지는 대화",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#5b5bf0",
+  "lang": "ko",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "채팅", "url": "./?tab=chats"},
+    {"name": "피드", "url": "./?tab=feed"}
+  ]
+}
