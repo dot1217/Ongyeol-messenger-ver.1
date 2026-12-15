@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>고마웠어요 · 온결 메신저</title>
-<meta name="description" content="온결 메신저가 서비스를 마무리합니다. 함께해 주셔서 고마웠어요.">
+<meta name="description" content="온결 메신저, 곧 대규모로 돌아옵니다..!!">
 <meta name="theme-color" content="#5b5bf0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b5bf0'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='url(%23g)'/%3E%3Cpath d='M32 14a18 18 0 1 0 8 34l8 4-2-9A18 18 0 0 0 32 14z' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='white'/%3E%3C/svg%3E">
 <style>
@@ -98,13 +98,13 @@ footer .heart{display:inline-block;animation:beat 1.4s infinite}@keyframes beat{
     <p>안녕하세요. 온결을 만든 사람이에요. 이렇게 마지막 인사를 전하게 되어 마음이 조금 이상하네요.</p>
     <p>처음엔 아주 작은 아이디어였어요. 친구와 실시간으로 이야기를 나눌 수 있는 메신저 하나. 그런데 어느새 사진을 나누고, 음성을 보내고, 뱃지를 모으고, 게임까지 즐기는 작은 우리만의 공간이 되었습니다.</p>
     <p>온결에 가입해 주신 것, 친구에게 소개해 주신 것, 불편한 점을 알려 주신 것, 오류를 만났는데도 다시 들어와 주신 것. 하나하나가 이 서비스를 자라게 한 힘이었어요. 그 마음을 오래 기억할게요.</p>
-    <p>서비스는 여기서 마무리하지만, 그 안에서 나눈 대화와 웃음은 여러분의 것으로 남아 있길 바라요. 정말 고마웠습니다.</p>
+    <p>서비스는 여기서 마무리하지만, 그 안에서 나눈 대화와 웃음은 여러분의 것으로 남아 있길 바라요. 아! 그리고 나중에 돌아올거에요 :> 그때 봐요!</p>
     <div class="sign">따뜻하게 이어졌던 시간에 감사하며<b id="from">온결을 만든 사람 드림</b></div>
   </div>
 </section>
 
 <section class="rv">
-  <h2><small>OUR JOURNEY</small> 그동안 만든 것들</h2>
+  <h2><small>OUR JOURNEY</small> 그동안 제작된 것들</h2>
   <ul class="tl">
     <li><h3>💬 실시간 대화</h3><p>1:1과 그룹 채팅, 읽음 표시, 답장과 전달로 이야기를 나눴어요.</p></li>
     <li><h3>📸 사진과 목소리</h3><p>사진·파일을 보내고, 🎤 음성 메시지와 📍 위치도 공유했어요.</p></li>
@@ -130,12 +130,12 @@ footer .heart{display:inline-block;animation:beat 1.4s infinite}@keyframes beat{
   <h2><small>NOTICE</small>마무리 안내</h2>
   <div class="note" id="info"></div>
   <div class="btns">
-    <button class="btn" id="share">💌 감사 인사 공유하기</button>
-    <button class="btn g" onclick="scrollTo({top:0,behavior:'smooth'})">↑ 맨 위로</button>
+    <button class="btn" id="share">💌 소식 전하기</button>
+    <button class="btn g" onclick="scrollTo({top:0,behavior:'smooth'})">↑ 맨 위로(안됨)</button>
   </div>
 </section>
 
-<footer><span class="heart">💜</span> 정말 감사합니다. 안녕, 온결.<br><small id="year"></small></footer>
+<footer><span class="heart">💜</span> 정말 감사합니다. 안녕, 온결. 곧 돌아올거야.<br><small id="year"></small></footer>
 <div id="toast"></div>
 
 <script>
@@ -145,7 +145,7 @@ const CFG={
   from:"온결 개발자 - 무다(조시온)",                 // 편지 맨 아래 서명
   endDate:"서버 최종 종료시각: 2026-12-11 오후 10시 35분",                                // 종료 시각. 예: "2026-12-31 23:59" (비우면 숨김)
   contact:"문의:youtube_muda@naver.com",                                // 예: "문의: example@email.com" (비우면 숨김)
-  dataNote:"지금까지 채팅 기록과 사진 기록은 삭제될 예정이에요." // 원하는 대로 바꾸세요
+  dataNote:"지금까지 채팅 기록과 사진 기록은 삭제될 거지만. 다시 돌아올께요!" // 원하는 대로 바꾸세요
 };
 
 const $=s=>document.querySelector(s);
@@ -155,7 +155,7 @@ document.title="고마웠어요 · "+CFG.name;$("#year").textContent="© "+new D
 /* 안내 */
 {const end=CFG.endDate?new Date(CFG.endDate.replace(" ","T")):null,ok=end&&!isNaN(end);
  let h="";if(ok)h+=`<p>📅 <b>${end.toLocaleString("ko-KR",{year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})}</b>에 서비스가 종료돼요.</p>`;
- else h+=`<p>📅 서비스는 곧 종료될 예정이에요.</p>`;
+ else h+=`<p>📅 서비스는 곧 종료될 예정이에요 하지만 곧 돌아올께요 :).</p>`;
  if(CFG.dataNote)h+=`<p>🗂️ ${CFG.dataNote}</p>`;if(CFG.contact)h+=`<p>✉️ ${CFG.contact}</p>`;
  $("#info").innerHTML=h;
  /* 카운트다운 */
