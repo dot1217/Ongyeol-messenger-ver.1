@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="온결"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" id="fav" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b5bf0'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='url(%23g)'/%3E%3Cpath d='M32 14a18 18 0 1 0 8 34l8 4-2-9A18 18 0 0 0 32 14z' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='white'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="themes.js"></script>
 <style>
 :root{--bg:#fff;--s:#f5f6fa;--s2:#eceef5;--t:#1b1d2a;--m:#7a7f95;--p:#5b5bf0;--p2:#8b5cf6;--me:#5b5bf0;--you:#eef0f7;--b:#e4e6ef;--ok:#22c55e}
 [data-t=dark]{--bg:#12131a;--s:#1a1c26;--s2:#242735;--t:#eceef7;--m:#8d93aa;--you:#262a3a;--b:#2a2d3d}
@@ -158,6 +159,61 @@ html[data-bs=bubble] .bub{border-radius:20px!important}html[data-bs=square] .bub
 @media(max-width:820px){#upd{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:820px){nav{position:fixed;bottom:0;left:0;right:0;width:auto;height:calc(58px + env(safe-area-inset-bottom,0px));padding:0 0 env(safe-area-inset-bottom,0px);flex-direction:row;justify-content:space-around;border:0;border-top:1px solid var(--b);z-index:20}nav .sp{display:none}
 #side{width:100%;padding-bottom:calc(58px + env(safe-area-inset-bottom,0px));border:0}#main{position:fixed;inset:0;transform:translateX(100%);transition:.25s;z-index:30}body.chat #main{transform:none}#back{display:block}.m{max-width:88%}}
+/* ===================== 🌟 온결 테마 100 · BGM 플레이어 ===================== */
+body{background-color:var(--bg);transition:background-color .35s ease}
+html[data-c=ont] #side,html[data-c=ont] nav{background:color-mix(in srgb,var(--bg) 78%,transparent)}
+html[data-c=ont] #side header{background:color-mix(in srgb,var(--bg) 65%,transparent)}
+html[data-c=ont] #main{background:color-mix(in srgb,var(--s) 90%,transparent)}
+.ont-fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;contain:strict}
+.ont-p{position:absolute;top:-8vh;pointer-events:none;user-select:none;will-change:transform,opacity;animation-timing-function:linear;animation-iteration-count:infinite;line-height:1}
+.ont-p.rise{top:auto;bottom:-8vh}
+.ont-p.tw{top:auto}
+.ont-p.drift{top:auto}
+@keyframes ontFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg)}100%{transform:translate3d(42px,112vh,0) rotate(220deg)}}
+@keyframes ontRise{0%{transform:translate3d(0,10vh,0) scale(.8);opacity:0}12%{opacity:.8}88%{opacity:.8}100%{transform:translate3d(-30px,-112vh,0) scale(1.15);opacity:0}}
+@keyframes ontFloat{0%{transform:translate3d(0,0,0) rotate(-6deg)}50%{transform:translate3d(22px,-18px,0) rotate(7deg)}100%{transform:translate3d(-8px,4px,0) rotate(-6deg)}}
+@keyframes ontTwinkle{0%{transform:scale(.65);opacity:.18}50%{transform:scale(1.25);opacity:.95}100%{transform:scale(.65);opacity:.18}}
+@media(prefers-reduced-motion:reduce){.ont-p{animation:none!important;opacity:.28!important}.ont-fx{display:none}}
+.bub{font-family:var(--ont-font,inherit);border:var(--ont-bd,0);box-shadow:var(--ont-sh,none);border-radius:var(--ont-r,18px) var(--ont-r,18px) var(--ont-r,18px) calc(var(--ont-r,18px) * .25)}
+.m:not(.me) .bub{background:var(--you);color:var(--you-t,var(--t))}
+.me .bub{background:linear-gradient(135deg,var(--me),var(--me2,var(--p2)))!important;color:var(--me-t,var(--btn-t,#fff));border-radius:var(--ont-r,18px) var(--ont-r,18px) calc(var(--ont-r,18px) * .25) var(--ont-r,18px)}
+.btn{background:linear-gradient(135deg,var(--me,var(--p)),var(--me2,var(--p2)));color:var(--btn-t,#fff)}
+.me .bub a{color:inherit}
+html[data-ont=pill] .bub{border-radius:999px!important}
+html[data-ont=sharp] .bub{border-radius:6px!important}
+html[data-ont=pixel] .bub,html[data-ont=hud] .bub{border-radius:3px!important}
+html[data-ont=sticker] .me .bub{transform:rotate(-.7deg)}
+html[data-ont=clay] .bub{border-radius:22px!important}
+html[data-theme=pa03] .card,html[data-theme=pa01] .card{border-radius:20px}
+/* BGM 미니 플레이어 */
+#bgmBar{position:fixed;right:16px;bottom:16px;z-index:46;display:flex;align-items:center;gap:8px;max-width:min(390px,calc(100vw - 20px));padding:7px 9px 7px 8px;border-radius:24px;border:1px solid var(--b);background:color-mix(in srgb,var(--s) 92%,transparent);box-shadow:0 8px 28px #0003;backdrop-filter:blur(10px);color:var(--t);font-size:12px}
+#bgmBar[hidden]{display:none}
+#bgmBar .bgplay{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--me,var(--p)),var(--me2,var(--p2)));color:var(--btn-t,#fff);display:grid;place-items:center;font-size:15px;flex:none}
+#bgmBar .bginfo{min-width:0;max-width:160px;line-height:1.25;cursor:default}
+#bgmBar .bginfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#bgmBar .bginfo small{display:block;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+#bgmBar input[type=range]{width:64px;accent-color:var(--me,var(--p));padding:0;background:none;border:0;flex:none}
+#bgmBar .bgx{font-size:15px;padding:3px 5px;color:var(--m);flex:none}
+#bgmBar .bgtap{background:linear-gradient(135deg,var(--me,var(--p)),var(--me2,var(--p2)));color:var(--btn-t,#fff);padding:7px 11px;border-radius:16px;font-weight:700;font-size:11px;white-space:nowrap;display:none}#bgmBar[data-s=tap] .bgtap{display:inline-block}
+#bgmBar[data-s=tap] .bgplay{animation:bgpulse 1.5s infinite}@keyframes bgpulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--p) 20%,transparent)}}
+#bgmYtHost{position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:.01;pointer-events:none;overflow:hidden}
+@media(max-width:820px){#bgmBar{right:10px;left:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));max-width:none;padding:6px 8px}#bgmBar .bginfo{flex:1;max-width:none}#bgmBar input[type=range]{width:52px}}
+/* 테마 100 선택기 */
+#modal>div:has(.theme-picker){max-width:min(760px,96vw);width:100%;padding:18px}
+.theme-picker{display:flex;flex-direction:column;gap:9px;min-height:0}
+.theme-picker .thhead{display:flex;align-items:center;gap:8px}.theme-picker .thhead h3{flex:1}
+.tforced{display:none;background:color-mix(in srgb,var(--p) 14%,var(--s));border:1px solid color-mix(in srgb,var(--p) 45%,var(--b));border-radius:13px;padding:9px 11px;font-size:12px;line-height:1.45}.tforced.on{display:block}
+.thsearch{display:flex;gap:7px;align-items:center}.thsearch input{padding:9px 12px;border-radius:14px;font-size:13px}
+.thcats{display:flex;gap:6px;overflow-x:auto;padding:1px 0 4px;scrollbar-width:thin;flex:none}.thcats button{white-space:nowrap;padding:6px 11px;border-radius:15px;background:var(--s);border:1px solid var(--b);font-size:11px;color:var(--m)}.thcats button.on{background:linear-gradient(135deg,var(--me,var(--p)),var(--me2,var(--p2)));color:var(--btn-t,#fff);border-color:transparent;font-weight:700}
+.thvault{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:9px;overflow:auto;padding:2px 2px 8px;max-height:52vh;flex:1 1 auto;min-height:0}
+.thcard2{border:2px solid var(--b);border-radius:15px;overflow:hidden;background:var(--s);cursor:pointer;text-align:left;position:relative;transition:transform .15s,border-color .15s;min-width:0}.thcard2:hover{transform:translateY(-2px);border-color:var(--p)}.thcard2.on{border-color:var(--p);box-shadow:0 0 0 2px color-mix(in srgb,var(--p) 25%,transparent)}
+.thcard2 .tpv{height:88px;padding:8px;display:flex;flex-direction:column;gap:5px;justify-content:center;overflow:hidden}.thcard2 .b1,.thcard2 .b2{font-size:9px;padding:4px 6px;max-width:84%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thcard2 .b1{align-self:flex-start}.thcard2 .b2{align-self:flex-end}
+.thcard2 .ti{padding:6px 8px 7px;background:var(--s);min-width:0}.thcard2 .ti b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.thcard2 .ti small{display:block;font-size:9px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thcard2 .chk{position:absolute;top:5px;right:5px;background:var(--p);color:var(--btn-t,#fff);border-radius:9px;font-size:9px;padding:1px 5px;font-weight:700;display:none}.thcard2.on .chk{display:block}.thcard2.cur .ti b:after{content:" ✓ 지금";color:var(--p);font-size:9px}
+.thvault-empty{grid-column:1/-1;text-align:center;padding:24px;color:var(--m);font-size:13px}
+.thcoupon{border:1px solid var(--b);border-radius:13px;padding:8px 10px;background:var(--s);font-size:12px}.thcoupon summary{cursor:pointer;color:var(--m)}.thcoupon .cpn{margin:8px 0 2px}
+.thfoot{display:flex;gap:8px;align-items:center;justify-content:space-between;flex:none}.thfoot small{color:var(--m);font-size:11px}
+@media(max-width:520px){.thvault{grid-template-columns:repeat(2,minmax(0,1fr));max-height:48vh}.thcard2 .tpv{height:74px}#modal>div:has(.theme-picker){padding:13px}#bgmBar .bginfo{max-width:100px}}
 </style></head><body>
 <div id="intro"><div class="ib"><i class="rp"></i><i class="rp r2"></i><svg width="96" height="96"><use href="#logo"/></svg></div><h1>온결</h1><p>따뜻하게 이어지는 대화</p></div>
 <div id="auth"><div class="card" id="ac"></div></div>
@@ -165,6 +221,7 @@ html[data-bs=bubble] .bub{border-radius:20px!important}html[data-bs=square] .bub
 <nav id="nav"></nav><div id="side"><header><span id="ttl"></span><button id="cpb" onclick="cpOpen()" title="빠른 검색 (Ctrl+K)" style="font-size:18px;padding:4px 8px">🔍</button><span id="act" style="flex:none"></span></header><div id="list"></div></div>
 <div id="main"><div class="empty"><svg width="64" height="64"><use href="#logo"/></svg><p style="margin-top:8px">대화를 선택하세요</p></div></div></div>
 <div id="lock"><div class="card" id="lk"></div></div><div id="upd" hidden></div><div id="ban" hidden></div><div id="off" hidden>⚠️ 인터넷 연결이 끊겼어요. 연결되면 자동으로 동기화돼요</div>
+<div id="bgmBar" hidden aria-label="온결 배경음악"><button class="bgplay" onclick="bgmToggle()" aria-label="재생 또는 일시정지">▶</button><div class="bginfo"><b id="bgmTitleEl">🎵</b><small id="bgmStateEl">탭해서 듣기</small></div><button class="bgtap" onclick="bgmToggle()">탭해서 듣기</button><input id="bgmVolEl" type="range" min="0" max="100" value="45" aria-label="배경음악 볼륨" oninput="bgmSetVol(this.value)"><button class="bgx" onclick="bgmMute()" aria-label="음소거">🔊</button></div><div id="bgmYtHost" aria-hidden="true"></div>
 <div id="modal"><div id="mb"></div></div><div id="toast"></div>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--p)"/><stop offset="1" style="stop-color:var(--p2)"/></linearGradient>
 <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="20" fill="url(#g)"/><path d="M32 14a18 18 0 1 0 8 34l8 4-2-9A18 18 0 0 0 32 14z" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="4" fill="#fff"/><g style="display:var(--hat,none)"><path d="M17 21 32 3 47 21z" fill="#e11d48"/><rect x="15" y="19" width="34" height="7" rx="3.5" fill="#fff"/><circle cx="32" cy="3" r="4" fill="#fff"/></g></symbol></defs></svg>
@@ -177,18 +234,18 @@ const toast=t=>{const e=$("#toast");e.textContent=t;e.className="on";setTimeout(
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 document.documentElement.dataset.t=store.get("t")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
 const LOGO='<svg width="64" height="64"><use href="#logo"/></svg>';
-const xmOn=()=>{const v=store.get("x");return v?v=="1":new Date().getMonth()==11};
+const xmOn=()=>false; /* 크리스마스는 100개 테마 중 ss10으로 통합 */
 function favicon(x){const hat=x?"%3Cpath d='M17 21 32 3 47 21z' fill='%23e11d48'/%3E%3Crect x='15' y='19' width='34' height='7' rx='3.5' fill='white'/%3E%3Ccircle cx='32' cy='3' r='4' fill='white'/%3E":"",TH=({ocean:["0ea5e9","2563eb"],forest:["16a34a","0d9488"],sunset:["f97316","ec4899"],space:["6366f1","06b6d4"],sakura:["f472b6","fb7185"],neon:["22d3ee","a855f7"]})[store.get("c")]||(window.__v8&&THMAP[store.get("c")]?[THMAP[store.get("c")].p.slice(1),THMAP[store.get("c")].p2.slice(1)]:["5b5bf0","8b5cf6"]),a=x?"%23c8102e":"%23"+TH[0],b=x?"%231b8a4b":"%23"+TH[1];
  $("#fav").href=`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='${a}'/%3E%3Cstop offset='1' stop-color='${b}'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='url(%23g)'/%3E%3Cpath d='M32 14a18 18 0 1 0 8 34l8 4-2-9A18 18 0 0 0 32 14z' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='white'/%3E${hat}%3C/svg%3E`}
 function applyX(){const x=xmOn();document.documentElement.dataset.c=store.get("c")||"violet";applyCustom(x);document.documentElement.dataset.x=x?"xmas":"";$("#snow")?.remove();
  if(x){const s=document.createElement("div");s.id="snow";for(let i=0;i<26;i++){const f=document.createElement("span");f.className="fl";f.textContent=i%3?"❄":"❅";f.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*14}px;opacity:${.5+Math.random()*.5};animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*14}s`;s.append(f)}document.body.append(s)}
  if(!x)ambient();favicon(x);document.querySelector("meta[name=theme-color]").content=getComputedStyle(document.documentElement).getPropertyValue("--p").trim()||"#5b5bf0"}
-function togX(){store.set("x",xmOn()?"0":"1");applyX();render()}
+function togX(){const cur=store.get("c");if(cur==="ss10"){store.set("c",store.get("prevC")||"pa01")}else{store.set("prevC",cur||"pa01");store.set("c","ss10")}applyTheme();render(1)}
 const dday=()=>{const n=new Date(),d=Math.round((new Date(n.getFullYear(),11,25)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return d>0?`🎄 크리스마스까지 D-${d}`:d==0?"🎅 메리 크리스마스! 🎁":"🎄 즐거운 연말 보내세요"};
-applyX();
 document.body.style.fontSize=(+store.get("fs")||15)+"px";
 if(!SUPABASE_URL){$("#ac").innerHTML=LOGO+"<h2>설정이 필요해요</h2><p>index.html 상단의 SUPABASE_URL / SUPABASE_KEY 를 채워 주세요.</p>";throw 0}
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var GS=null,GS_LOADED=false,GS_CH=null;
 let me,P,tab="chats",friends=[],reqs=[],rooms=[],pf={},online=new Set(),room=null,msgs=[],replyTo=null,ch;
 const ls=(k,d)=>{try{const v=localStorage.getItem("ok_"+me.id+"_"+k);return v?JSON.parse(v):d}catch{return d}},sl=(k,v)=>store.set("ok_"+me.id+"_"+k,JSON.stringify(v));
 const av=(p,on)=>`<div class="av${on?" on st-"+(PST[p?.id]||"on"):""}" style="${p?.avatar_url?`background-image:url('${esc(p.avatar_url)}')`:""}">${p?.avatar_url?"":esc((p?.nickname||"?")[0])}</div>`;
@@ -213,7 +270,7 @@ sb.auth.getSession().then(({data})=>data.session?start(data.session):authUI());
 /* ---------- 시작 ---------- */
 async function start(s){me=s.user;const{data}=await sb.from("profiles").select("*").eq("id",me.id).single();
  if(!data)return toast("프로필 생성 실패: schema.sql 을 실행했는지 확인");P=data;pf[me.id]=P;
- $("#auth").hidden=true;if(await guard())return;$("#app").hidden=false;await loadAll();render();realtime();loadCfg();feedChan();badgeChan();rxChan();badgeCheck();postStart();setInterval(guard,60000)}
+ $("#auth").hidden=true;if(await guard())return;$("#app").hidden=false;await loadAll();await loadGS();render();realtime();loadCfg();feedChan();badgeChan();rxChan();badgeCheck();postStart();setInterval(guard,60000)}
 async function loadAll(){
  const{data:f}=await sb.from("friendships").select("*");const{data:bl}=await sb.from("blocks").select("blocked");blocked=new Set((bl||[]).map(x=>x.blocked));const ids=new Set();(bl||[]).forEach(x=>ids.add(x.blocked));(f||[]).forEach(x=>{ids.add(x.requester);ids.add(x.addressee)});
  const{data:rm}=await sb.from("room_members").select("room_id,user_id,last_read_at,rooms(id,name,is_group,notice)");
@@ -259,9 +316,9 @@ function render(force){document.body.classList.toggle("feed",tab=="feed");const 
   <input id="pw" type="password" placeholder="새 비밀번호"><button class="btn g" onclick="chPw()">비밀번호 변경</button>
   <button class="btn g" onclick="document.documentElement.dataset.t=document.documentElement.dataset.t=='dark'?'light':'dark';store.set('t',document.documentElement.dataset.t)">🌙 다크 모드 전환</button>
   <button class="btn g" onclick="window.Notification?Notification.requestPermission().then(r=>toast(r=='granted'?'알림이 켜졌어요':'알림이 차단됨')):toast('이 브라우저는 알림을 지원하지 않아요')">🔔 브라우저 알림 허용</button>
-  <div><small class="mu">테마 색상 (크리스마스 테마가 켜져 있으면 크리스마스 색이 우선이에요)</small><div class="bgs" style="margin-top:6px">${[["violet","기본","#5b5bf0","#8b5cf6"],["ocean","오션","#0ea5e9","#2563eb"],["forest","포레스트","#16a34a","#0d9488"],["sunset","선셋","#f97316","#ec4899"],...(UNL.t?[["space","우주","#6366f1","#06b6d4"],["sakura","벚꽃","#f472b6","#fb7185"],["neon","네온","#22d3ee","#a855f7"]]:[])].map(c=>`<button onclick="setC('${c[0]}')" style="background:linear-gradient(135deg,${c[2]},${c[3]});width:auto;padding:0 14px;color:#fff;font-size:13px;font-weight:600">${c[1]}</button>`).join("")}</div></div>
+  <div id="myThemeNote"></div><button class="btn" onclick="themeVault(true)">🎨 테마 100 고르기</button>
   <button class="btn g" onclick="blockList()">🚫 차단 목록</button><button class="btn g" onclick="fsz()">🔠 글자 크기 변경</button><button class="btn" onclick="tab='badge';render(1)">🏅 내 뱃지 · 업적 ${window._bc?`(${window._bc})`:""}</button><button class="btn g" onclick="evHub()">📅 일정 · 투표 · D-day</button><button class="btn g" onclick="themeVault(true)">🎁 쿠폰 · 테마 보관함</button>${statusUI()}${statusPresetUI()}${settingsExtra()}<button class="btn g" onclick="backupMe()">💾 설정·메모 백업</button><button class="btn g" onclick="restoreMe()">♻️ 백업에서 복원</button><button class="btn g" onclick="togSug()">💡 빠른 답장 추천 ${ls("sug",true)===false?"(꺼짐)":"(켜짐)"}</button><button class="btn g" onclick="kbHelp()">⌨️ 단축키 보기</button><button class="btn g" onclick="installApp()">📲 홈 화면에 앱 설치</button><button class="btn g" onclick="shareInvite()">🔗 내 초대 링크 공유</button><button class="btn g" onclick="pinSetup()">🔒 앱 잠금 ${ls("pin",null)?"(켜짐)":"(꺼짐)"}</button>${UNL.d?`<button class="btn g" onclick="dgSetup()">🧮 위장 모드 ${ls("dg",null)?"(켜짐)":"(꺼짐)"}</button>`:""}${dndUI()}${decoUI()}<button class="btn g" onclick="togX()">🎄 크리스마스 테마 켜기/끄기</button><button class="btn g" onclick="sl('notif',!ls('notif',true));toast(ls('notif',true)?'메시지 알림 켜짐':'메시지 알림 꺼짐')">🔔 메시지 알림 켜기/끄기</button>
-  <button class="btn g" onclick="sb.auth.signOut().then(()=>location.reload())">로그아웃</button></div>`}
+  <button class="btn g" onclick="sb.auth.signOut().then(()=>location.reload())">로그아웃</button></div>`;if(tab==="me")refreshThemeNote()}
 function filt(){updTitle();window._qv=$("#q")?$("#q").value:(window._qv||"");const q=($("#q")?.value||"").toLowerCase(),el=$("#rl");if(!el)return;
  const pin=ls("pin",[]),hid=ls("hid",[]),nh=rooms.filter(r=>hid.includes(r.id)).length,rs=rooms.filter(r=>r.name.toLowerCase().includes(q)&&(showHid||!hid.includes(r.id))&&rfOk(r,pin)&&!r.rnd).sort((a,b)=>pin.includes(b.id)-pin.includes(a.id));
  el.innerHTML=rs.map(r=>{const un=r.last&&r.last.sender!=me.id&&new Date(r.last.created_at)>new Date(r.read)&&room?.id!=r.id;return`<div class="row ${room?.id==r.id?"on":""}" onclick="openRoom('${r.id}')">${r.group?`<div class="av">👥</div>`:av(r.peer,online.has(r.peer?.id))}<div class="i"><b>${pin.includes(r.id)?"📌 ":""}${esc(r.name)}</b><small>${r.last?(r.last.deleted?"삭제된 메시지":esc(bodyTxt(r.last.body))||attLabel(r.last.image_url)):"새 대화"}</small></div><div class="meta">${r.last?tm(r.last.created_at):""}${un?'<br><i class="dot" style="position:static;display:inline-block">N</i>':""}</div></div>`}).join("")||'<p class="empty" style="padding:30px">친구 탭에서 대화를 시작해 보세요</p>';el.insertAdjacentHTML("afterbegin",qaStrip()+(q?"":recentRow())+evCard()+botRow(q));if(nh)el.insertAdjacentHTML("beforeend",`<p class="sec" style="cursor:pointer" onclick="showHid=!showHid;filt()">${showHid?"숨긴 채팅방 가리기":"숨긴 채팅방 "+nh+"개 보기"}</p>`)}
@@ -850,7 +907,7 @@ async function botBrain(raw){const t=raw.trim(),n=botNorm(t);
  const th=Object.keys(TMAP).find(k=>t.includes(k));if(th&&/(테마|색|바꿔|변경|적용)/.test(t)){const c=TMAP[th];if(["space","sakura","neon"].includes(c)&&!UNL.t)return{t:"그 테마는 아직 잠겨 있어요 🤫 (숨겨진 방법이 있다는 소문이…)"};setC(c);return{t:`🎨 ${th} 테마로 바꿨어요!`}}
  if(/(다크|어두운|야간).*(꺼|해제|끄)|(라이트|밝은|화이트).*(켜|바꿔|전환|모드|해줘)/.test(t)){document.documentElement.dataset.t="light";store.set("t","light");return{t:"☀️ 라이트 모드로 바꿨어요."}}
  if(/(다크|어두운|야간).*(켜|바꿔|전환|모드|해줘)/.test(t)){document.documentElement.dataset.t="dark";store.set("t","dark");return{t:"🌙 다크 모드를 켰어요."}}
- if(/(크리스마스|눈\s?효과|눈\s?내리).*(켜|꺼|끄|해제|해줘)/.test(t)){const on=!/(꺼|끄|해제)/.test(t);store.set("x",on?"1":"0");applyX();render(1);return{t:on?"🎄 크리스마스 테마를 켰어요!":"크리스마스 테마를 껐어요."}}
+ if(/(크리스마스|눈\s?효과|눈\s?내리).*(켜|꺼|끄|해제|해줘)/.test(t)){const on=!/(꺼|끄|해제)/.test(t);if(on){store.set("prevC",store.get("c")||"pa01");store.set("c","ss10")}else if(store.get("c")==="ss10")store.set("c",store.get("prevC")||"pa01");applyTheme();render(1);return{t:on?"🎄 크리스마스 테마를 켰어요!":"크리스마스 테마를 껐어요."}}
  if(/(글자|글씨|폰트).*(크게|키워|작게|줄여|보통)/.test(t)){const s=/(작게|줄여)/.test(t)?14:/(보통)/.test(t)?15:17;store.set("fs",s);document.body.style.fontSize=s+"px";return{t:`🔠 글자 크기를 ${s}px로 바꿨어요.`}}
  if(/(알림|소리).*(꺼|끄|켜|해제)/.test(t)&&!/(예약|목록)/.test(t)){const on=!/(꺼|끄|해제)/.test(t);sl("notif",on);return{t:on?"🔔 알림음을 켰어요.":"🔕 알림음을 껐어요."}}
  {const st=t.match(/(자리\s?비움|방해\s?금지|온라인|오프라인|숨김)/);if(st&&/(상태|로\s?(해|바꿔|설정)|으로\s?(해|바꿔|설정)|해줘)/.test(t)&&!/(친구|누구|몇)/.test(t)){const v=/자리/.test(st[1])?"away":/방해/.test(st[1])?"busy":/오프|숨김/.test(st[1])?"off":"on";setSt(v);return{t:`내 상태를 ‘${st[1]}’(으)로 바꿨어요.`}}}
@@ -946,33 +1003,192 @@ function kbHelp(){modal(`<h3>⌨️ 단축키</h3>${[["Ctrl/⌘ + K","빠른 검
 addEventListener("keydown",e=>{if(e.key=="?"&&me&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")&&!e.ctrlKey&&!e.metaKey){e.preventDefault();kbHelp()}});
 async function v7Init(){try{const{data}=await sb.from("admins").select("user_id").eq("user_id",me.id).maybeSingle();isAdm=!!data}catch{}
  await Promise.all([loadEvents(),loadPolls()]);evChan();setInterval(evTick,1000);const p=POLLS.find(x=>MYV[x.id]===undefined&&!ls("pdis",[]).includes(x.id));if(p)setTimeout(()=>pollModal(p),2500)}
-const THEMES=[["pa01","벚꽃분홍","pa","#e25a87","#d65643"],["pa02","민트크림","pa","#37be91","#358e9c"],["pa03","라벤더구름","pa","#9968df","#c351d2"],["pa04","피치솜사탕","pa","#e77a55","#dbaf3d"],["pa05","레몬소다","pa","#e6bd19","#94bf1d"],["pa06","하늘사탕","pa","#40a9dd","#2d4dcd"],["pa07","아이리스","pa","#7168df","#9851d2"],["pa08","살구빛","pa","#e78e40","#dcd028"],["pa09","연두새싹","pa","#6bb635","#339438"],["pa10","마카롱","pa","#da6cbf","#cd5678"],["fr01","딸기우유","fr","#e25074","#d65a38"],["fr02","블루베리","fr","#313dc4","#5b30a1"],["fr03","청포도","fr","#5cae32","#308d3c"],["fr04","오렌지주스","fr","#f2780d","#cabd12"],["fr05","수박화채","fr","#e44451","#d86e2c"],["fr06","복숭아","fr","#e77255","#dba73d"],["fr07","체리블라썸","fr","#d83185","#ba2c30"],["fr08","키위","fr","#76ab2b","#348929"],["fr09","망고","fr","#f2a60d","#b1ca12"],["fr10","자몽","fr","#e45144","#d88b2c"],["gm01","루비","gm","#c41c38","#9f441d"],["gm02","사파이어","gm","#1d56c9","#301ea4"],["gm03","에메랄드","gm","#1c9c5c","#1b7976"],["gm04","자수정","gm","#9137be","#9c358e"],["gm05","토파즈","gm","#dc8b18","#aeb61b"],["gm06","오팔","gm","#39aec6","#385fa3"],["gm07","로즈쿼츠","gm","#d36995","#c45a54"],["gm08","오닉스","gm","#434860","#3b334c"],["gm09","터콰이즈","gm","#1da599","#1c5b82"],["gm10","시트린","gm","#d0a911","#81a914"],["nt01","깊은숲","nt","#206f3a","#1d5449"],["nt02","이끼","nt","#508137","#316338"],["nt03","바다안개","nt","#5090a5","#4a5b87"],["nt04","모래언덕","nt","#bc8e4e","#9ba046"],["nt05","화산","nt","#b63920","#926820"],["nt06","설원","nt","#6296bc","#525ca7"],["nt07","들꽃","nt","#b654b6","#9a4c75"],["nt08","호수","nt","#2b81ab","#293c89"],["nt09","고산지대","nt","#3f836c","#386066"],["nt10","이슬","nt","#46b9a6","#437f98"],["ct01","서울의밤","ct","#4c33cc","#7d32a9"],["ct02","네온거리","ct","#e723e7","#c81e78"],["ct03","한강노을","ct","#e76423","#c8a61e"],["ct04","새벽지하철","ct","#3662a1","#363281"],["ct05","비오는도시","ct","#4b708b","#44496f"],["ct06","옥상","ct","#8541c8","#a73bab"],["ct07","심야카페","ct","#8a542e","#6a6329"],["ct08","가로등","ct","#dcab18","#94b61b"],["ct09","골목길","ct","#4d5789","#51466d"],["ct10","불꽃놀이","ct","#e72374","#c8261e"],["ss01","봄바람","ss","#3bb04e","#388f6f"],["ss02","초여름","ss","#279b74","#246e7a"],["ss03","장마","ss","#3b6b9b","#36397c"],["ss04","한여름","ss","#11a0d0","#143ea9"],["ss05","늦여름","ss","#cdb01d","#7fa81f"],["ss06","가을단풍","ss","#d64c1f","#b18820"],["ss07","늦가을","ss","#8e5329","#6e6626"],["ss08","첫눈","ss","#6994bf","#585aad"],["ss09","한겨울","ss","#325cae","#3c308d"],["ss10","크리스마스이브","ss","#b6202d","#924c20"],["fd01","초코라떼","fd","#724731","#554d2a"],["fd02","말차","fd","#67883a","#3a6a34"],["fd03","카라멜","fd","#c77b23","#a3a324"],["fd04","민트초코","fd","#2c967c","#286576"],["fd05","고구마","fd","#78428a","#6d3c62"],["fd06","단팥죽","fd","#6f2a36","#523224"],["fd07","커피우유","fd","#8b694b","#6f6c44"],["fd08","블루레몬에이드","fd","#1fb8d6","#2055b1"],["fd09","바닐라","fd","#ceb13b","#90b135"],["fd10","딸기케이크","fd","#dd4068","#cd502d"],["sp01","은하수","sp","#2f2fbc","#602e99"],["sp02","오로라","sp","#1da578","#1c7482"],["sp03","성운","sp","#a42fbc","#992e79"],["sp04","일식","sp","#865727","#676423"],["sp05","월광","sp","#6d7eb0","#6c5f9b"],["sp06","혜성","sp","#1da1cd","#1f46a8"],["sp07","토성","sp","#b68735","#8a9433"],["sp08","블랙홀","sp","#3d2460","#49224e"],["sp09","별빛정원","sp","#5933cc","#8732a9"],["sp10","용궁","sp","#22a095","#205a7e"],["rt01","사이버펑크","rt","#f320ad","#dd133b"],["rt02","신스웨이브","rt","#9e35e9","#d920d0"],["rt03","아케이드","rt","#0cbcdf","#104db7"],["rt04","도트게임","rt","#20b620","#209255"],["rt05","팔십년대","rt","#ee2f7f","#e0241a"],["rt06","비디오테이프","rt","#a64e30","#856c2e"],["rt07","레이저","rt","#f31629","#d35c12"],["rt08","홀로그램","rt","#35ade9","#2045d9"],["rt09","글리치","rt","#10c66b","#13a09b"],["rt10","픽셀","rt","#dfc30c","#7fb710"],["em01","새벽감성","em","#545cb6","#6a4c9a"],["em02","일기장","em","#a47546","#858342"],["em03","우산속","em","#4676b9","#474398"],["em04","편지지","em","#cf6e7e","#bf785a"],["em05","필름카메라","em","#a37e3e","#7c833a"],["em06","노을진교실","em","#d45535","#b6892f"],["em07","별헤는밤","em","#3c3172","#462a55"],["em08","고요","em","#589393","#506577"],["em09","포근한이불","em","#c57798","#b36965"],["em10","첫사랑","em","#d65c99","#c8464b"]],TCATS=[["pa","🌸 파스텔",["🌸","✨","💮"],"lf"],["fr","🍓 과일",["🍓","🍊","🍇","🍑"],"lf"],["gm","💎 보석",["💎","✦","✧"],"tw"],["nt","🌿 자연",["🍃","🌿","🌾"],"lf"],["ct","🌃 도시 야경",["✦","🌃","💡"],"tw"],["ss","🍁 계절",["🌸","☀️","🍁","❄️"],"lf"],["fd","☕ 음식",["🍫","🍰","☕","🍪"],"lf"],["sp","🪐 우주·신화",["✦","⭐","🌟","🪐"],"tw"],["rt","👾 레트로·네온",["⚡","◆","👾"],"up"],["em","☁️ 감성",["☁️","✨","💌"],"up"]];
+const THEMES=(window.ONTHEMES||[]).map(t=>[t.id,t.name,t.cat,t.p,t.p2]);
+const TCATS=(window.ON_THEME_CATS||[]).map(c=>[c.id,c.emoji+" "+c.label,[c.emoji,"✨","✦"],"lf"]);
 /* ===================== v8: 테마 100 · 공지사항 · 랜덤 채팅 · 배포 연동 ===================== */
-var THMAP=Object.fromEntries(THEMES.map(t=>[t[0],{id:t[0],name:t[1],cat:t[2],p:t[3],p2:t[4]}])),TCATM=Object.fromEntries(TCATS.map(c=>[c[0],c]));
+var THMAP=window.ONMAP||{},TCATM=Object.fromEntries((window.ON_THEME_CATS||[]).map(c=>[c.id,c]));
 let UT=new Set(),REL={},RELK=new Set(),ANN=[],INB=[],BDS={},FCM={},FEX=new Set(),EVI=0,EVP=false;
 const CATK={일반:"g",업데이트:"b",이벤트:"p",점검:"o",긴급:"r"};
-/* ---------- 🎨 테마 엔진 ---------- */
-function hueOf(h){const r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 220;const k=mx==r?((g-b)/d)%6:mx==g?(b-r)/d+2:(r-g)/d+4;return Math.round((k*60+360)%360)}
-const themeAvail=id=>isOn("theme_"+id);
-function applyCustom(x){if(!window.__v8)return;const r=document.documentElement,c=store.get("c"),T=THMAP[c];["--p","--p2","--me","--th"].forEach(k=>r.style.removeProperty(k));
- if(T&&!x&&themeAvail(c)){r.dataset.c="custom";r.style.setProperty("--p",T.p);r.style.setProperty("--p2",T.p2);r.style.setProperty("--me",T.p);r.style.setProperty("--th",hueOf(T.p))}}
-function verifyTheme(){const c=store.get("c");if(THMAP[c]&&(!(UT.has(c)||isAdm)||!themeAvail(c))){store.set("c","violet");applyX();if(tab=="me")render(1)}}
-async function loadThemes(){const{data}=await sb.from("user_themes").select("theme_id");UT=new Set((data||[]).map(x=>x.theme_id))}
-const swH=(id,nm,a,b,ok,cur)=>`<div class="sw ${ok?"":"lk"} ${cur==id?"on":""}" ${ok?`onclick="useTheme('${id}')"`:""}><i style="background:linear-gradient(135deg,${a},${b})">${ok?"":"🔒"}</i><span>${esc(nm)}</span></div>`;
-function themeVault(focus){if(!isOn("themes")||gate("themes"))return;const cur=store.get("c")||"violet",avail=THEMES.filter(t=>themeAvail(t[0])),own=avail.filter(t=>UT.has(t[0])||isAdm),lock=avail.filter(t=>!(UT.has(t[0])||isAdm));
- const base=[["violet","기본","#5b5bf0","#8b5cf6"],["ocean","오션","#0ea5e9","#2563eb"],["forest","포레스트","#16a34a","#0d9488"],["sunset","선셋","#f97316","#ec4899"],...(UNL.t?[["space","우주","#6366f1","#06b6d4"],["sakura","벚꽃","#f472b6","#fb7185"],["neon","네온","#22d3ee","#a855f7"]]:[])];
- modal(`<h3>🎁 쿠폰 · 테마 보관함</h3><div class="cpn"><input id="cpi2" placeholder="쿠폰 코드를 입력하세요" autocapitalize="characters" maxlength="24" onkeydown="if(event.key=='Enter')redeemCode()"><button class="btn" onclick="redeemCode()">등록</button></div><small class="mu">쿠폰 코드를 등록하면 새 테마와 뱃지를 받을 수 있어요</small>
- <div class="sec" style="padding-left:0">기본 테마</div><div class="tv">${base.map(b=>swH(b[0],b[1],b[2],b[3],true,cur)).join("")}</div>
- <div class="sec" style="padding-left:0">내 쿠폰 테마 (${own.length} / ${avail.length})</div>${own.length?TCATS.map(c=>{const l=own.filter(t=>t[2]==c[0]);return l.length?`<small class="mu">${c[1]}</small><div class="tv">${l.map(t=>swH(t[0],t[1],t[3],t[4],true,cur)).join("")}</div>`:""}).join(""):'<p class="mu">아직 쿠폰 테마가 없어요. 쿠폰 코드를 등록해 보세요!</p>'}
- ${lock.length?`<div class="sec" style="padding-left:0">🔒 아직 못 얻은 테마 (${lock.length}개)</div><div class="tv">${lock.slice(0,16).map(t=>swH(t[0],t[1],t[3],t[4],false,cur)).join("")}</div>${lock.length>16?`<small class="mu">…외 ${lock.length-16}개</small>`:""}`:""}`);if(focus)setTimeout(()=>{const i=$("#cpi2");if(i)i.focus()},60)}
-function useTheme(id){if(THMAP[id]&&!(UT.has(id)||isAdm))return toast("🔒 쿠폰으로 잠금을 풀어야 해요");setC(id);closeM();toast("🎨 테마를 적용했어요")}
+/* ---------- 🌟 테마 100 · 관리자 강제 배포 엔진 ---------- */
+const gsNorm=d=>Object.assign({id:1,theme_forced:false,theme_id:null,theme_updated_at:null,bgm_on:false,bgm_title:"",bgm_artist:"",bgm_url:"",bgm_youtube:"",bgm_volume:45,bgm_loop:true,bgm_updated_at:null},d||{});
+const ONTHELP=window.ONT||{apply(){},reset(){}};
+function effectiveTheme(){
+ if(GS&&GS.theme_forced&&window.ONMAP&&ONMAP[GS.theme_id])return {T:ONMAP[GS.theme_id],forced:true};
+ const c=store.get("c")||"violet";
+ if(window.ONMAP&&ONMAP[c])return {T:ONMAP[c],forced:false};
+ return {T:null,forced:false,base:c};
+}
+function applyFavicon(x,T){
+ const map={ocean:["0ea5e9","2563eb"],forest:["16a34a","0d9488"],sunset:["f97316","ec4899"],space:["6366f1","06b6d4"],sakura:["f472b6","fb7185"],neon:["22d3ee","a855f7"],violet:["5b5bf0","8b5cf6"]};
+ const base=map[(effectiveTheme().base)||"violet"]||map.violet;
+ let a=x?"c8102e":(T?T.me.slice(1):base[0]), b=x?"1b8a4b":(T?T.me2.slice(1):base[1]);
+ a="%23"+a;b="%23"+b;
+ const hat=x?"%3Cpath d='M17 21 32 3 47 21z' fill='%23e11d48'/%3E%3Crect x='15' y='19' width='34' height='7' rx='3.5' fill='white'/%3E%3Ccircle cx='32' cy='3' r='4' fill='white'/%3E":"";
+ const f=$("#fav");if(f)f.href=`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='${a}'/%3E%3Cstop offset='1' stop-color='${b}'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='url(%23g)'/%3E%3Cpath d='M32 14a18 18 0 1 0 8 34l8 4-2-9A18 18 0 0 0 32 14z' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='white'/%3E${hat}%3C/svg%3E`;
+}
+function renderThemeFx(T){
+ document.querySelectorAll(".ont-fx,#snow").forEach(n=>n.remove());
+ if(!T||!T.fx||T.fx==="none"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const mode={fall:"ontFall",snow:"ontFall",rise:"ontRise",float:"ontFloat",twinkle:"ontTwinkle"}[T.fx];if(!mode)return;
+ const count=T.fx==="twinkle"?14:12;let seed=[...String(T.id)].reduce((a,c)=>(a*33+c.charCodeAt(0))>>>0,7);
+ const rnd=()=>((seed=seed*1664525+1013904223>>>0)/4294967296);
+ const box=document.createElement("div");box.className="ont-fx";box.id="themeFx";box.setAttribute("aria-hidden","true");
+ for(let i=0;i<count;i++){
+  const e=document.createElement("span");e.className="ont-p";e.textContent=T.deco[i%T.deco.length];
+  const size=12+rnd()*11,dur=({ontFall:12+rnd()*14,ontRise:14+rnd()*14,ontFloat:9+rnd()*10,ontTwinkle:2.4+rnd()*3}[mode]);
+  const pos=mode==="ontFall"||mode==="ontTwinkle"?`left:${rnd()*100}%;top:${mode==="ontTwinkle"?rnd()*92+"%":"auto"};`:`left:${rnd()*100}%;top:${rnd()*96}%;`;
+  e.style.cssText=`${pos}font-size:${size.toFixed(1)}px;opacity:${(.34+rnd()*.36).toFixed(2)};animation-name:${mode};animation-duration:${dur.toFixed(1)}s;animation-delay:-${(rnd()*dur).toFixed(1)}s;`;
+  box.append(e);
+ }
+ document.body.append(box);
+}
+function applyTheme(){
+ const r=document.documentElement,eff=effectiveTheme();
+ ONTHELP.reset(r);
+ if(eff.T){
+  ONTHELP.apply(r,eff.T);r.dataset.c="ont";r.dataset.x=eff.T.id==="ss10"?"xmas":"";
+ }else{
+  r.dataset.c=eff.base||"violet";r.dataset.x=store.get("x")==="1"?"xmas":"";
+  document.body.style.backgroundImage="";document.body.style.backgroundAttachment="";
+ }
+ r.dataset.forced=eff.forced?"1":"0";
+ applyFavicon(r.dataset.x==="xmas",eff.T);
+ const meta=document.querySelector("meta[name=theme-color]");if(meta)meta.content=eff.T?eff.T.p:(getComputedStyle(r).getPropertyValue("--p").trim()||"#5b5bf0");
+ renderThemeFx(eff.T);
+}
+function applyX(){applyTheme()}
+function applyCustom(){/* new theme engine replaces old custom hue tint */}
+function verifyTheme(){const c=store.get("c");if(c&&c!=="violet"&&!(window.ONMAP&&ONMAP[c])&&!["ocean","forest","sunset","space","sakura","neon"].includes(c)){store.set("c","pa01");applyTheme()}}
+function setC(c){store.set("c",c);applyTheme();if(GS&&GS.theme_forced&&window.ONMAP&&ONMAP[GS.theme_id])toast("🎨 내 테마로 저장했어요. 관리자 배포가 끝나면 바로 적용돼요");else toast("🎨 테마를 적용했어요");render(1)}
+async function loadThemes(){try{const{data}=await sb.from("user_themes").select("theme_id");UT=new Set((data||[]).map(x=>x.theme_id))}catch{}}
+function themeFontCss(f){return ({base:'system-ui,-apple-system,"Noto Sans KR",sans-serif',rounded:'ui-rounded,"SF Pro Rounded",system-ui,"Noto Sans KR",sans-serif',serif:'Georgia,"Nanum Myeongjo","Noto Serif KR",serif',classic:'"Times New Roman",Georgia,"Noto Serif KR",serif',mono:'ui-monospace,"D2Coding","Courier New",monospace',hand:'"Comic Sans MS","Nanum Pen Script",cursive',retro:'ui-monospace,"Courier New",monospace',spooky:'"Trebuchet MS","Noto Sans KR",sans-serif'}[f]||'system-ui,sans-serif')}
+let _tvCat="all",_tvQ="";
+function themeVault(focus){
+ if(!isOn("themes")||gate("themes"))return;
+ const mb=$("#mb"),eff=effectiveTheme(),c=store.get("c")||(eff.T?eff.T.id:"pa01");
+ const effBadge=eff.forced?`<div class="tforced on" id="tforced">🎨 <b>관리자가 전체 테마를 적용 중이에요:</b> ${eff.T.emoji} ${esc(eff.T.name)}<br><small>지금은 이 테마가 우선 적용돼요. 아래에서 내 테마를 골라 두면 배포가 해제될 때 자동으로 돌아가요.</small></div>`:`<div class="tforced" id="tforced"></div>`;
+ mb.innerHTML=`<div class="theme-picker"><div class="thhead"><h3>🎨 테마 100</h3><button class="btn g sm" onclick="closeM()">닫기</button></div>${effBadge}
+ <div class="thsearch"><input id="thq" placeholder="🔍 테마 검색 — 새해, 할로윈, 오로라, 수채화…" oninput="_tvQ=this.value;renderThemePicker()"><small id="thcount" style="color:var(--m);white-space:nowrap;font-size:11px"></small></div>
+ <div class="thcats" id="thcats"></div><div class="thvault" id="thvault"></div>
+ <div class="thfoot"><small>마음에 드는 테마를 누르면 바로 바뀌어요 · 총 100개</small><small id="thmy"></small></div>
+ <details class="thcoupon"><summary>🎁 쿠폰 코드로 뱃지·테마 받기</summary><div class="cpn"><input id="cpi2" placeholder="쿠폰 코드를 입력하세요" autocapitalize="characters" maxlength="24" onkeydown="if(event.key=='Enter')redeemCode()"><button class="btn" onclick="redeemCode()">등록</button></div></details></div>`;
+ const md=$("#modal>div");if(md)md.style.maxWidth="min(760px,96vw)";$("#modal").style.display="grid";
+ renderThemePicker();if(focus)setTimeout(()=>{const i=$("#thq");if(i&&!window.matchMedia("(pointer:coarse)").matches)i.focus()},80);
+}
+function setTvCat(id){_tvCat=id;renderThemePicker()}
+function renderThemePicker(){
+ const all=window.ONTHEMES||[],cats=window.ON_THEME_CATS||[],q=_tvQ.trim().toLowerCase(),eff=effectiveTheme(),personal=store.get("c")||"";
+ const chips=[{id:"all",emoji:"✨",label:"전체"}].concat(cats);
+ const ce=$("#thcats");if(ce)ce.innerHTML=chips.map(c=>`<button class="${_tvCat===c.id?"on":""}" onclick="setTvCat('${c.id}')">${c.emoji} ${esc(c.label)}</button>`).join("");
+ const list=all.filter(t=>(_tvCat==="all"||t.cat===_tvCat)&&(!q||`${t.name} ${t.tag} ${t.emoji} ${t.id}`.toLowerCase().includes(q)));
+ const cnt=$("#thcount");if(cnt)cnt.textContent=`${list.length} / ${all.length}`;
+ const my=$("#thmy");if(my)my.textContent=personal&&window.ONMAP[personal]?`내 선택: ${window.ONMAP[personal].emoji} ${window.ONMAP[personal].name}`:(eff.T?`적용 중: ${eff.T.emoji} ${eff.T.name}`:"기본 테마");
+ const hv=$("#thvault");if(!hv)return;
+ hv.innerHTML=list.map(t=>`<button class="thcard2 ${personal===t.id?"on":""} ${eff.T&&eff.T.id===t.id?"cur":""}" onclick="useTheme('${t.id}')" data-t="${t.id}"><div class="tpv" style="background-color:${t.bg};background-image:${t.pattern};background-size:${t.patternSize};color:${t.t};font-family:${themeFontCss(t.font).replace(/"/g,'&quot;')}"><div class="b1" style="background:${t.you};color:${t.youText};border:${t.bubBd}">${t.emoji} 안녕!</div><div class="b2" style="background:linear-gradient(135deg,${t.me},${t.me2});color:${t.meText}">${t.emoji} ${esc(t.name)}</div></div><div class="ti"><b>${t.emoji} ${esc(t.name)}</b><small>${esc(t.tag)}</small></div><span class="chk">✓</span></button>`).join("")||'<div class="thvault-empty">검색 결과가 없어요. 다른 이름으로 찾아보세요!</div>';
+}
+function useTheme(id){
+ if(!window.ONMAP[id])return;
+ store.set("c",id);applyTheme();
+ const eff=effectiveTheme();if(eff.forced)toast(`🎨 내 테마에 저장했어요 · 해제되면 ${ONMAP[id].emoji} ${ONMAP[id].name} 적용`);
+ else toast(`🎨 ${ONMAP[id].emoji} ${ONMAP[id].name} 테마 적용!`);
+ renderThemePicker();if(!eff.forced)closeM();if(["me","chats"].includes(tab))render(1);
+}
 async function redeemCode(){if(gate("codes"))return;const c=($("#cpi2")?.value||"").trim();if(!c)return toast("코드를 입력하세요");const{data,error}=await sb.rpc("redeem_code",{c});if(error||!data)return toast("처리하지 못했어요 (admin_v6.sql 실행 확인)");
  if(data.startsWith("ERR:"))return toast({invalid:"올바르지 않은 코드예요",too_many:"너무 많이 시도했어요. 10분 뒤에 다시 해 주세요",expired:"만료된 코드예요",used:"이미 사용했거나 모두 소진된 코드예요",feature:"지금은 쓸 수 없어요"}[data.slice(4)]||"실패했어요");
  const[,bn,tn]=data.split("|");await loadThemes();fx("confetti");toast(`🎉 ${bn?`‘${bn}’ 뱃지`:""}${bn&&+tn?" + ":""}${+tn?`테마 ${tn}개`:""}를 받았어요!`);if(bn)badgeCheck();themeVault()}
 const redeemUI=()=>themeVault(true);
-function ambient(){const c=store.get("c"),T=window.__v8&&THMAP[c]&&themeAvail(c)?THMAP[c]:null,E=T?TCATM[T.cat][2]:{forest:["🍃","🍂","🍁"],ocean:["🫧","💧","🫧"],sunset:["✨","🌸","✨"],space:["✦","✧","⭐","🌟"],sakura:["🌸","🌸","💮","🌸"],neon:["⚡","✦","◆","✧"]}[c];if(!E)return;
- const cls=T?TCATM[T.cat][3]:({ocean:"up",space:"tw",neon:"up"}[c]||"lf"),s=document.createElement("div");s.id="snow";
- for(let i=0;i<(cls=="tw"?30:16);i++){const f=document.createElement("span");f.className="fl em "+cls;f.textContent=E[i%E.length];f.style.cssText=`left:${Math.random()*100}%;${cls=="tw"?`top:${Math.random()*95}%;`:""}font-size:${14+Math.random()*14}px;opacity:${.45+Math.random()*.4};animation-duration:${cls=="tw"?2+Math.random()*3:10+Math.random()*12}s;animation-delay:-${Math.random()*16}s`;s.append(f)}document.body.append(s)}
+function ambient(){/* 테마 파티클은 renderThemeFx가 담당 */}
+
+/* ---------- 🌐 관리자 전역 설정(강제 테마·BGM) 실시간 동기화 ---------- */
+let _gsPoll=null,_bgmKey="",_bgmMode="",_bgmTap=false,_bgmUserPaused=false,_bgmState="idle",_bgmMuted=false,_bgmUserVol=45;
+function gsSignature(g){return JSON.stringify(g||{})}
+async function loadGS(silent){
+ try{
+  const{data,error}=await sb.from("ongyeol_global_settings").select("*").eq("id",1).maybeSingle();if(error)throw error;
+  const old=GS?gsSignature(GS):"";GS=gsNorm(data||{});GS_LOADED=!!data;
+  if(!silent||old!==gsSignature(GS))onGSChanged();
+ }catch(e){if(!GS){GS=gsNorm({});GS_LOADED=false;onGSChanged()}}
+}
+function onGSChanged(){
+ applyTheme();applyBgmSettings();refreshThemeNote();
+ if(typeof tab!=="undefined"&&tab==="me"&&typeof render==="function"&&me){try{render(1)}catch{}}
+}
+function gsChan(){
+ if(!GS_CH){try{GS_CH=sb.channel("gs_ongyeol").on("postgres_changes",{event:"*",schema:"public",table:"ongyeol_global_settings"},e=>{if(e.new){GS=gsNorm(e.new);GS_LOADED=true;onGSChanged()}}).subscribe()}catch{}}
+ if(!_gsPoll)_gsPoll=setInterval(()=>{if(!document.hidden&&me)loadGS(true)},20000);
+}
+function refreshThemeNote(){
+ const e=$("#myThemeNote");if(!e)return;const eff=effectiveTheme();
+ if(eff.forced)e.innerHTML=`<div class="tforced on" style="margin:2px 0">🎨 <b>관리자가 전체 테마를 적용 중이에요:</b> ${eff.T.emoji} ${esc(eff.T.name)}</div>`;
+ else if(eff.T)e.innerHTML=`<small class="mu">🎨 지금 내 테마: ${eff.T.emoji} ${esc(eff.T.name)}</small>`;
+ else e.innerHTML='<small class="mu">🎨 기본 테마를 쓰고 있어요</small>';
+}
+function bgmStopAll(){
+ try{if(_bgmAudio){_bgmAudio.pause();_bgmAudio.removeAttribute("src");_bgmAudio.load();_bgmAudio=null}}catch{}
+ try{if(_bgmYt){_bgmYt.src="about:blank";_bgmYt.remove();_bgmYt=null}}catch{}
+ const host=$("#bgmYtHost");if(host)host.innerHTML="";
+ _bgmMode="";_bgmState="idle";
+}
+function bgmYtCmd(func,args=[]){try{_bgmYt&&_bgmYt.contentWindow&&_bgmYt.contentWindow.postMessage(JSON.stringify({event:"command",func,args}),"*")}catch{}}
+function bgmApplyVolume(){
+ const v=Math.max(0,Math.min(100,_bgmMuted?0:(_bgmUserVol==null?+GS.bgm_volume:_bgmUserVol)));
+ const sl=$("#bgmVolEl");if(sl)sl.value=v;const mu=$("#bgmBar .bgx");if(mu)mu.textContent=v==0?"🔇":"🔊";
+ if(_bgmMode==="audio"&&_bgmAudio){try{_bgmAudio.volume=v/100}catch{}}
+ if(_bgmMode==="yt")bgmYtCmd("setVolume",[v]);
+}
+function bgmUI(state){
+ _bgmState=state;const bar=$("#bgmBar");if(!bar)return;bar.dataset.s=state;
+ const pb=bar.querySelector(".bgplay"),st=$("#bgmStateEl"),tp=bar.querySelector(".bgtap"),ti=$("#bgmTitleEl");
+ if(ti)ti.textContent="🎵 "+(GS.bgm_title||"온결 BGM");
+ if(st)st.textContent=state==="playing"?"재생 중"+(GS.bgm_artist?" · "+GS.bgm_artist:""):state==="tap"?"탭해서 듣기":state==="error"?"불러오지 못했어요":state==="paused"?"일시정지":"준비됨";
+ if(pb)pb.textContent=state==="playing"?"❚❚":"▶";if(tp)tp.hidden=state!=="tap";
+}
+function bgmSetupSource(){
+ bgmStopAll();_bgmTap=false;_bgmUserPaused=false;_bgmMuted=false;_bgmUserVol=+GS.bgm_volume||45;
+ const host=$("#bgmYtHost");if(host)host.innerHTML="";
+ if(GS.bgm_url){
+  _bgmMode="audio";const a=new Audio();a.preload="metadata";a.loop=GS.bgm_loop!==false;a.src=GS.bgm_url;try{a.volume=(+GS.bgm_volume||45)/100}catch{};_bgmAudio=a;
+  a.addEventListener("playing",()=>bgmUI("playing"));
+  a.addEventListener("pause",()=>{if(_bgmState!=="error")bgmUI(_bgmUserPaused?"paused":"paused")});
+  a.addEventListener("error",()=>bgmUI("error"));
+ }else if(GS.bgm_youtube){
+  _bgmMode="yt";const id=String(GS.bgm_youtube).replace(/[^\w-]/g,"").slice(0,11);
+  const f=document.createElement("iframe");f.allow="autoplay; encrypted-media; picture-in-picture";f.tabIndex=-1;f.title="온결 배경음악";f.src=`https://www.youtube.com/embed/${id}?enablejsapi=1&playsinline=1&controls=0&rel=0&iv_load_policy=3&loop=${GS.bgm_loop!==false?1:0}&playlist=${id}`;
+  f.addEventListener("load",()=>{setTimeout(()=>{bgmYtCmd("setVolume",[_bgmMuted?0:(+GS.bgm_volume||45)]);bgmYtCmd("addEventListener",["onStateChange"])},600)});
+  host.appendChild(f);_bgmYt=f;
+ }else _bgmMode="";
+}
+function bgmAttempt(force){
+ if(!GS||!GS.bgm_on){const bar=$("#bgmBar");if(bar)bar.hidden=true;bgmStopAll();return}
+ if(_bgmUserPaused)return;
+ if(_bgmMode==="audio"&&_bgmAudio){
+  _bgmAudio.play().then(()=>{_bgmTap=false;bgmUI("playing")}).catch(()=>{_bgmTap=true;bgmUI("tap")});
+ }else if(_bgmMode==="yt"){
+  if(force){_bgmTap=false;bgmYtCmd("playVideo");bgmUI("playing")}else{_bgmTap=true;bgmUI("tap")}
+ }else bgmUI("error");
+}
+function applyBgmSettings(){
+ const bar=$("#bgmBar");if(!bar||!GS)return;
+ if(!GS.bgm_on){bar.hidden=true;bgmStopAll();_bgmKey="";return}
+ bar.hidden=false;
+ const key=[GS.bgm_url||"",GS.bgm_youtube||"",GS.bgm_title||"",GS.bgm_artist||"",GS.bgm_loop!==false].join("|");
+ if(key!==_bgmKey){_bgmKey=key;bgmSetupSource();bgmApplyVolume();bgmUI("idle");bgmAttempt(false)}
+ else bgmApplyVolume();
+}
+function bgmToggle(){
+ if(!GS||!GS.bgm_on)return;
+ if(_bgmState==="playing"){
+  _bgmUserPaused=true;if(_bgmMode==="audio"&&_bgmAudio)_bgmAudio.pause();if(_bgmMode==="yt")bgmYtCmd("pauseVideo");bgmUI("paused");
+ }else if(_bgmState==="tap"||_bgmState==="paused"||_bgmState==="error"){
+  _bgmUserPaused=false;_bgmTap=false;
+  if(_bgmMode==="audio"&&_bgmAudio){_bgmAudio.load();bgmAttempt(true)}
+  else if(_bgmMode==="yt"){bgmYtCmd("playVideo");bgmUI("playing")}
+ }
+}
+function bgmSetVol(v){_bgmUserVol=+v; _bgmMuted=(+v===0); bgmApplyVolume(); if(_bgmMode==="audio"&&_bgmAudio&&_bgmAudio.paused===false&&_bgmState!=="playing")bgmUI("playing")}
+function bgmMute(){_bgmMuted=!_bgmMuted;if(!_bgmMuted&&_bgmUserVol===0)_bgmUserVol=+GS.bgm_volume||45;bgmApplyVolume()}
+document.addEventListener("pointerdown",e=>{if(_bgmTap&&GS&&GS.bgm_on&&!_bgmUserPaused&&e.target.closest&&!e.target.closest("#bgmBar")){_bgmTap=false;bgmAttempt(true)}},{passive:true,capture:true});
+
 /* ---------- 🚀 배포(릴리스) 연동 ---------- */
 const relHash=k=>{let h=0;const s=((typeof me!="undefined"&&me)?me.id:"")+k;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h%100};
 function isOn(k){if(!RELK.has(k))return true;const r=REL[k];if(!r.live)return false;if(r.audience=="admins"&&!isAdm)return false;return relHash(k)<(r.rollout==null?100:r.rollout)}
@@ -1075,7 +1291,7 @@ async function cmtDel(cid,pid){if(!confirm("댓글을 삭제할까요?"))return;
 async function cmtRt(e){const c=e.new;if(c.author==me.id||!FP.some(p=>p.id==c.post_id))return;if(!pf[c.author]){const{data}=await sb.from("profiles").select("*").eq("id",c.author).maybeSingle();if(data)pf[data.id]=data}const a=(FCM[c.post_id]??=[]);if(!a.some(x=>x.id==c.id))a.push(c);feedDraw()}
 /* ---------- 시작 ---------- */
 async function v8Init(){try{const{data}=await sb.from("admins").select("user_id").eq("user_id",me.id).maybeSingle();isAdm=!!data}catch{}
- await Promise.all([loadThemes(),loadAnn2(),loadInbox(),loadBdays()]);verifyTheme();inbChan();autoDark();setInterval(autoDark,6e5);setInterval(()=>{if(EVP||document.hidden)return;if(evList().length>1){EVI++;evSlide()}},4200);render();bdToday()}
+ await Promise.all([loadThemes(),loadAnn2(),loadInbox(),loadBdays(),loadGS(true)]);verifyTheme();gsChan();inbChan();autoDark();setInterval(autoDark,6e5);setInterval(()=>{if(EVP||document.hidden)return;if(evList().length>1){EVI++;evSlide()}},4200);render();bdToday()}
 document.documentElement.dataset.bs=store.get("bs")||"";window.__v8=1;applyX();
 /* ---------- 설정 ---------- */
 async function saveP(){const nickname=$("#sn").value.trim(),status_msg=$("#ss").value.trim();if(!nickname)return toast("닉네임을 입력하세요");
