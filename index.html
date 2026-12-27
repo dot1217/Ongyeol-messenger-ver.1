@@ -7,6 +7,7 @@
 <link rel="icon" id="fav" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b5bf0'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='url(%23g)'/%3E%3Cpath d='M32 14a18 18 0 1 0 8 34l8 4-2-9A18 18 0 0 0 32 14z' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='white'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="themes.js"></script>
+<script src="fx.js"></script>
 <style>
 :root{--bg:#fff;--s:#f5f6fa;--s2:#eceef5;--t:#1b1d2a;--m:#7a7f95;--p:#5b5bf0;--p2:#8b5cf6;--me:#5b5bf0;--you:#eef0f7;--b:#e4e6ef;--ok:#22c55e}
 [data-t=dark]{--bg:#12131a;--s:#1a1c26;--s2:#242735;--t:#eceef7;--m:#8d93aa;--you:#262a3a;--b:#2a2d3d}
@@ -214,6 +215,39 @@ html[data-theme=pa03] .card,html[data-theme=pa01] .card{border-radius:20px}
 </style>
 <style>
 .ont-xfade{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:1;transition:opacity .5s ease}
+
+/* ── ✨ 전체 화면 이펙트 · 🎁 오늘의 칭호 · 🧠 실시간 퀴즈 팝업 ── */
+.tcard{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--lb,#5b5bf0) 22%,var(--s)),var(--s));border:1.5px solid var(--lb,#5b5bf0)}
+.tcard .tic{font-size:24px;flex:none}
+.tcard .ti2{flex:1;min-width:0}.tcard .ti2 small{display:block;font-size:11px;color:var(--m)}.tcard .ti2 b{display:block;font-size:15px;word-break:keep-all}
+#onqz{position:fixed;inset:0;z-index:212;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+#onqz[hidden]{display:none}
+.qzcard{width:100%;max-width:400px;max-height:90vh;overflow:auto;background:var(--bg);color:var(--t);border-radius:22px;padding:20px 18px 16px;box-shadow:0 24px 70px #000a,inset 0 0 0 2px var(--p);display:flex;flex-direction:column;gap:10px;animation:qzCardIn .4s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes qzCardIn{from{opacity:0;transform:scale(.7) translateY(20px)}to{opacity:1;transform:none}}
+.qzcard.shake{animation:qzShake .4s}
+@keyframes qzShake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+.qzhead{display:flex;align-items:center;gap:8px}.qzhead b{flex:1;font-size:15px}.qzhead button{font-size:18px;color:var(--m);padding:4px 8px}
+.qzq{font-size:18px;font-weight:800;line-height:1.45;word-break:keep-all}
+.qzch{display:flex;flex-direction:column;gap:8px}
+.qzch button{text-align:left;padding:12px 14px;border-radius:14px;background:var(--s);border:1.5px solid var(--b);font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center}
+.qzch button:hover{border-color:var(--p)}
+.qzch button.bad{opacity:.45;text-decoration:line-through}
+.qzrow{display:flex;gap:8px}.qzrow input{flex:1}
+.qzmsg{font-size:14px;font-weight:700;padding:9px 12px;border-radius:12px;text-align:center}
+.qzmsg:empty{display:none}
+.qzmsg.ok{background:color-mix(in srgb,#22c55e 18%,transparent);color:#15803d}
+.qzmsg.no{background:color-mix(in srgb,#ef4444 16%,transparent);color:#dc2626}
+[data-t=dark] .qzmsg.ok{color:#86efac}[data-t=dark] .qzmsg.no{color:#fca5a5}
+.qzreward{font-size:12px;color:var(--m);text-align:center}
+.qzwon{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0}
+.qzwon .em{font-size:64px;line-height:1.05;filter:drop-shadow(0 0 16px #a855f7)}
+.qzwon .tt{font-size:22px;font-weight:900;word-break:keep-all}
+.qzwon .sub{font-size:12px;color:var(--m)}
+.qzwon .rar{display:inline-block;font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px;background:#a855f7;color:#fff}
+#qzChip{position:fixed;left:12px;bottom:14px;z-index:55;background:linear-gradient(135deg,#5b5bf0,#8b5cf6);color:#fff;font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px;box-shadow:0 8px 24px #5b5bf066}
+#qzChip[hidden]{display:none}
+body.qzopen #app{filter:blur(1.5px)}
+@media(max-width:820px){#qzChip{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
 </style>
 <script>
 /* ★ 첫 페인트 전: 마지막으로 확인한 관리자 강제 테마를 캐시에서 즉시 적용 (스플래시 색이 뚝 바뀌는 현상 방지) */
@@ -321,9 +355,9 @@ function render(force){document.body.classList.toggle("feed",tab=="feed");const 
  else if(tab=="friends"){const inc=reqs.filter(r=>r.addressee==me.id),out=reqs.filter(r=>r.requester==me.id);
   L.innerHTML=(inc.length?`<div class="sec">받은 요청</div>`+inc.map(r=>`<div class="row">${av(pf[r.requester])}<div class="i"><b>${esc(pf[r.requester]?.nickname)}</b><small>@${esc(pf[r.requester]?.username)}</small></div><button class="btn sm" onclick="acc(${r.id})">수락</button><button class="btn g sm" onclick="del(${r.id})">거절</button></div>`).join(""):"")
   +(out.length?`<div class="sec">보낸 요청</div>`+out.map(r=>`<div class="row">${av(pf[r.addressee])}<div class="i"><b>${esc(pf[r.addressee]?.nickname)}</b><small>대기 중</small></div><button class="btn g sm" onclick="del(${r.id})">취소</button></div>`).join(""):"")
-  +`${bdCard()}${checkinCard()}<div class="sec">내 프로필</div><div class="row">${av(P,1)}<div class="i"><b>${esc(P.nickname)}</b><small>${esc(P.status_msg)||"@"+P.username}</small></div></div><div class="sec">친구 ${friends.length}</div>`
+  +`${bdCard()}${checkinCard()}<div class="sec">내 프로필</div><div class="row">${av(P,1)}<div class="i"><b>${esc(P.nickname)}</b><small>${esc(P.status_msg)||"@"+P.username}</small>${ls("title",null)?.t?`<small style="color:var(--p);font-weight:700">🎖️ ${esc(ls("title",null).e||"")} ${esc(ls("title",null).t)}</small>`:""}</div></div><div class="sec">친구 ${friends.length}</div>`
   +[...friends].sort((a,b)=>(ls("fav",[]).includes(b.id)-ls("fav",[]).includes(a.id))||(online.has(b.id)-online.has(a.id))).map(f=>{const p=pf[f.id]||{};return`<div class="row" onclick="dm('${f.id}')"><span onclick="event.stopPropagation();prof('${f.id}')">${av(p,online.has(f.id))}</span><div class="i"><b>${ls("fav",[]).includes(f.id)?"⭐ ":""}${esc(p.badge?p.badge+" ":"")}${esc(p.nickname)}</b><small>${esc(p.status_msg)||"@"+esc(p.username)}</small></div><button class="btn g sm" onclick="event.stopPropagation();fav('${f.id}')">${ls("fav",[]).includes(f.id)?"★":"☆"}</button><button class="btn g sm" onclick="event.stopPropagation();del(${f.fid},1)">삭제</button></div>`}).join("")||'<p class="empty" style="padding:30px">아직 친구가 없어요</p>'}
- else if(tab=="memo")memoUI();else if(tab=="play")playUI();else if(tab=="feed")feedUI();else if(tab=="badge")badgeUI();else if(tab=="notice")noticeUI();else L.innerHTML=`<div class="set"><div class="row" style="cursor:default">${av(P,1)}<div class="i"><b>${esc(P.nickname)}</b><small>@${esc(P.username)}</small></div></div>
+ else if(tab=="memo")memoUI();else if(tab=="play")playUI();else if(tab=="feed")feedUI();else if(tab=="badge")badgeUI();else if(tab=="notice")noticeUI();else L.innerHTML=`<div class="set"><div class="row" style="cursor:default">${av(P,1)}<div class="i"><b>${esc(P.nickname)}</b><small>@${esc(P.username)}</small></div></div>${titleCardUI()}
   <button class="btn g" onclick="pickAv()">프로필 사진 변경</button><input id="sn" value="${esc(P.nickname)}" maxlength="20" placeholder="닉네임"><input id="ss" value="${esc(P.status_msg)}" maxlength="60" placeholder="상태 메시지"><button class="btn" onclick="saveP()">프로필 저장</button>
   <input id="pw" type="password" placeholder="새 비밀번호"><button class="btn g" onclick="chPw()">비밀번호 변경</button>
   <button class="btn g" onclick="document.documentElement.dataset.t=document.documentElement.dataset.t=='dark'?'light':'dark';store.set('t',document.documentElement.dataset.t)">🌙 다크 모드 전환</button>
@@ -1016,7 +1050,7 @@ var THMAP=window.ONMAP||{},TCATM=Object.fromEntries((window.ON_THEME_CATS||[]).m
 let UT=new Set(),REL={},RELK=new Set(),ANN=[],INB=[],BDS={},FCM={},FEX=new Set(),EVI=0,EVP=false;
 const CATK={일반:"g",업데이트:"b",이벤트:"p",점검:"o",긴급:"r"};
 /* ---------- 🌟 테마 100 · 관리자 강제 배포 엔진 ---------- */
-const gsNorm=d=>Object.assign({id:1,theme_forced:false,theme_id:null,theme_updated_at:null,bgm_on:false,bgm_title:"",bgm_artist:"",bgm_url:"",bgm_youtube:"",bgm_volume:45,bgm_loop:true,bgm_updated_at:null},d||{});
+const gsNorm=d=>Object.assign({id:1,theme_forced:false,theme_id:null,theme_updated_at:null,bgm_on:false,bgm_title:"",bgm_artist:"",bgm_url:"",bgm_youtube:"",bgm_volume:45,bgm_loop:true,bgm_updated_at:null,fx_type:null,fx_id:null,fx_duration:0,fx_at:null,fx_by:null,fx_emoji:null,fx_banner_on:false,fx_banner_text:"",fx_banner_at:null,fx_quiz_on:false,fx_quiz_id:null,fx_quiz_data:null,fx_quiz_at:null},d||{});
 const ONTHELP=window.ONT||{apply(){},reset(){}};
 /* 마지막으로 확인된 전역 설정을 캐시해 첫 페인트 전에도 같은 테마로 그려요 (스플래시 색 튐 방지) */
 const GS_CACHE_KEY="ong_gs_cache";
@@ -1109,13 +1143,108 @@ async function loadGS(silent){
  }catch(e){if(!GS){GS=gsNorm(cachedGS()||{});GS_LOADED=false;onGSChanged()}}
 }
 function onGSChanged(){
- applyTheme();applyBgmSettings();
+ applyTheme();applyBgmSettings();applyGsFx();applyGsQuiz();
  if(typeof tab!=="undefined"&&tab==="me"&&typeof render==="function"&&me){try{render(1)}catch{}}
 }
 function gsChan(){
  if(!GS_CH){try{GS_CH=sb.channel("gs_ongyeol").on("postgres_changes",{event:"*",schema:"public",table:"ongyeol_global_settings"},e=>{if(e.new){GS=gsNorm(e.new);GS_LOADED=true;saveGSCache(GS);onGSChanged()}}).subscribe()}catch{}}
  if(!_gsPoll)_gsPoll=setInterval(()=>{if(!document.hidden&&me)loadGS(true)},20000);
 }
+/* ---------- ✨ 관리자 전체 화면 이펙트 · 전광판 · 🎁 럭키박스 · 🧠 실시간 퀴즈 ---------- */
+let _fxSeenId=null,_fxBanSeen=null,_qzSeenId=null,_qzCur=null,_qzSolved=false;
+function lboxStore(){return ls("lbox",{})||{}}
+function lboxRecord(rec){try{const o=lboxStore();o[rec.fxId]={e:rec.e,t:rec.t,r:rec.r,at:rec.at};const ks=Object.keys(o);if(ks.length>40){ks.sort((a,b)=>(o[a].at||0)-(o[b].at||0));for(let i=0;i<ks.length-40;i++)delete o[ks[i]]}sl("lbox",o);sl("title",{e:rec.e,t:rec.t,r:rec.r,at:Date.now(),src:"luckybox"});if(typeof tab!=="undefined"&&tab==="me"){try{render(1)}catch{}}}catch(e){}}
+function applyGsFx(){
+ if(!window.ONFX)return;
+ const g=GS||{},now=Date.now();
+ if(g.fx_type&&g.fx_id&&ONFX.gsActive(g,now)){
+  if(g.fx_id!==_fxSeenId){
+   _fxSeenId=g.fx_id;
+   const rem=ONFX.remainingSec(g,now),o={duration:rem};
+   if(g.fx_type==="emojibomb")o.emoji=g.fx_emoji||"💣";
+   if(g.fx_type==="luckybox"){o.fxId=g.fx_id;o.isOpened=fid=>!!lboxStore()[fid];o.onWin=lboxRecord;}
+   ONFX.start(g.fx_type,o,"live");
+  }
+ }else{
+  if(g.fx_id)_fxSeenId=g.fx_id;
+  if(ONFX.isRunning("live"))ONFX.stop("live");
+ }
+ if(g.fx_banner_on&&String(g.fx_banner_text||"").trim()){
+  const key=String(g.fx_banner_at||"")+"|"+g.fx_banner_text;
+  if(key!==_fxBanSeen){_fxBanSeen=key;ONFX.banner(g.fx_banner_text,{typingMs:95},"live")}
+ }else{
+  _fxBanSeen=null;
+  if(ONFX.hasBanner("live"))ONFX.stopBanner("live");
+ }
+}
+function quizStore(){return ls("quiz",{})||{}}
+function qzNorm(v){return String(v==null?"":v).trim().toLowerCase().replace(/\s+/g,"")}
+function qzEnsure(){let el=$("#onqz");if(!el){el=document.createElement("div");el.id="onqz";el.hidden=true;document.body.appendChild(el)}return el}
+function qzChipShow(){let c=$("#qzChip");if(!c){c=document.createElement("button");c.id="qzChip";c.onclick=()=>{if(_qzCur)qzOpen(_qzCur.id,_qzCur.d,true)};document.body.appendChild(c)}c.textContent="🧠 퀴즈 풀기";c.hidden=false}
+function qzChipHide(){const c=$("#qzChip");if(c)c.hidden=true}
+function applyGsQuiz(){
+ const g=GS||{},d=g.fx_quiz_data;
+ if(g.fx_quiz_on&&g.fx_quiz_id&&d&&d.q){
+  if(_qzSeenId===g.fx_quiz_id)return;
+  _qzSeenId=g.fx_quiz_id;
+  if(quizStore()[g.fx_quiz_id])return;
+  qzOpen(g.fx_quiz_id,d);
+ }else{
+  _qzSeenId=null;qzChipHide();
+  if(_qzCur)qzClose(true);
+ }
+}
+function qzOpen(id,d,reopen){
+ const el=qzEnsure();_qzCur={id,d};_qzSolved=false;
+ el.hidden=false;document.body.classList.add("qzopen");
+ const em=d.emoji||"🧠",title=d.title||"칭호";
+ const body=d.mode==="text"
+  ?`<div class="qzrow"><input id="qzInput" maxlength="80" placeholder="정답을 입력하세요" autocomplete="off" onkeydown="if(event.key==='Enter'&&!event.isComposing)qzSubmitText()"><button class="btn" onclick="qzSubmitText()">제출</button></div>`
+  :`<div class="qzch">${(d.choices||[]).map((c,i)=>`<button data-i="${i}" onclick="qzPick(${i},this)"><b>${i+1}.</b> ${esc(c)}</button>`).join("")}</div>`;
+ el.innerHTML=`<div class="qzcard" role="dialog" aria-label="실시간 퀴즈"><div class="qzhead"><span style="font-size:22px">🧠</span><b>온결 실시간 퀴즈</b><button aria-label="닫기" onclick="qzClose()">✕</button></div><div class="qzq">${esc(d.q)}</div>${body}<div id="qzMsg"></div><div class="qzreward">🎁 정답을 맞히면 <b>${esc(em+" "+title)}</b> 칭호를 받아요!</div></div>`;
+ if(reopen&&d.mode==="text")setTimeout(()=>{try{$("#qzInput")?.focus()}catch{}},50);
+}
+function qzClose(silent){
+ const el=$("#onqz");if(el){el.hidden=true;el.innerHTML=""}
+ document.body.classList.remove("qzopen");
+ if(!silent&&_qzCur&&!quizStore()[_qzCur.id])qzChipShow();
+ _qzCur=null;
+}
+function qzWrong(){
+ const m=$("#qzMsg");if(m){m.className="qzmsg no";m.textContent="아쉬워요! 다시 생각해 봐요 😅"}
+ const card=$("#onqz .qzcard");if(card){card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake")}
+}
+function qzPick(i,btn){
+ if(!_qzCur||_qzSolved)return;
+ const d=_qzCur.d;
+ if(i===+d.ans)return qzWin();
+ if(btn)btn.classList.add("bad");
+ qzWrong();
+}
+function qzSubmitText(){
+ if(!_qzCur||_qzSolved)return;
+ const d=_qzCur.d,inp=$("#qzInput"),v=inp?inp.value:"";
+ if(!v.trim())return toast("정답을 입력하세요");
+ if(qzNorm(v)===qzNorm(d.ansText))return qzWin();
+ qzWrong();
+ if(inp){inp.select();inp.focus()}
+}
+function qzWin(){
+ if(!_qzCur)return;const id=_qzCur.id,d=_qzCur.d;_qzSolved=true;
+ try{const q=quizStore();q[id]={at:Date.now()};const ks=Object.keys(q);if(ks.length>30){ks.sort((a,b)=>(q[a].at||0)-(q[b].at||0));for(let i=0;i<ks.length-30;i++)delete q[ks[i]]}sl("quiz",q)}catch(e){}
+ const em=d.emoji||"🧠",title=d.title||"🧠 온결 퀴즈왕";
+ try{sl("title",{e:em,t:title,r:"epic",at:Date.now(),src:"quiz"})}catch(e){}
+ try{if(typeof fx==="function")fx("confetti")}catch(e){}
+ try{if(window.ONFX)ONFX.start("confetti",{duration:4},"quizfx")}catch(e){}
+ qzChipHide();
+ const el=$("#onqz");
+ if(el)el.innerHTML=`<div class="qzcard" role="dialog" aria-label="퀴즈 정답"><div class="qzwon"><span class="rar">정답! 칭호 획득 🎉</span><div class="em">${esc(em)}</div><div class="tt">${esc(title)}</div><div class="sub">오늘의 칭호로 설정됐어요! 설정에서 바꾸거나 해제할 수 있어요.</div><button class="btn" style="width:100%;margin-top:6px" onclick="qzClose(true);if(tab==='me')render(1)">확인</button></div></div>`;
+ toast(`🎉 정답! ‘${title}’ 칭호를 받았어요`);
+ if(typeof tab!=="undefined"&&tab==="me"){try{render(1)}catch{}}
+ setTimeout(()=>{try{if(window.ONFX&&ONFX.isRunning("quizfx"))ONFX.stop("quizfx")}catch{}},4500);
+}
+function titleCardUI(){const t=ls("title",null);if(!t||!t.t)return "";const r=(window.ONFX&&ONFX.rarity?ONFX.rarity(t.r):{label:"칭호",color:"#5b5bf0"});return `<div class="tcard" style="--lb:${r.color}"><span class="tic">🎖️</span><div class="ti2"><small>오늘의 칭호 · ${esc(r.label)}</small><b>${esc(t.e||"")} ${esc(t.t)}</b></div><button class="btn g sm" onclick="clearTitle()">해제</button></div>`}
+function clearTitle(){sl("title",null);toast("오늘의 칭호를 내려놨어요");render(1)}
 /* ---------- 🎵 배경음악(BGM): 사용자는 끌 수 없고 관리자만 켜고 끔 · 최대한 자동재생 ---------- */
 function bgmStopAll(){
  _bgmMode="";_bgmTap=false;
