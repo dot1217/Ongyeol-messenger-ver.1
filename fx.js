@@ -124,6 +124,10 @@
     "@keyframes onfxCh{from{opacity:0;transform:translateY(-9px) scale(1.7);filter:brightness(2.6)}to{opacity:1;transform:none;filter:none}}",
     ".onfx-caret{display:inline-block;margin-left:2px;color:#f472b6;text-shadow:0 0 10px #f472b6;animation:onfxCaret .68s steps(1) infinite}",
     "@keyframes onfxCaret{0%,49%{opacity:1}50%,100%{opacity:0}}",
+    /* 📟 실시간 미러 전광판 — 사용자가 절대 끄거나 가릴 수 없게 pointer-events 차단 */
+    ".onfx-banner.onfx-banner-live{pointer-events:none!important;user-select:none;-webkit-user-select:none}",
+    ".onfx-banner-live .onfx-banner-in,.onfx-banner-live .onfx-banner-tag,.onfx-banner-live .onfx-banner-text,.onfx-banner-live .onfx-caret{pointer-events:none!important;user-select:none;-webkit-user-select:none}",
+    ".onfx-banner-live .onfx-typed{display:inline;white-space:pre-wrap;word-break:break-word}",
     ".onfx-in .onfx-banner{top:10px;max-width:92%}",
     ".onfx-in .onfx-banner-tag{display:none}",
     "@media(max-width:520px){.onfx-banner-in{padding:8px 12px;gap:6px}.onfx-banner-tag{display:none}}",
@@ -654,6 +658,29 @@
     return { destroy: function () { for (var k = 0; k < timers.length; k++) clearTimeout(timers[k]); try { root.remove(); } catch (e) { } } };
   }
 
+  /* ---------- 📟 실시간 타자 미러 전광판 (관리자가 친 글자 그대로 + 깜빡이는 커서) ---------- */
+  function runBannerDirect(text, opts) {
+    var container = (opts && opts.container) || null;
+    var root = document.createElement("div");
+    root.className = "onfx-root" + (container ? " onfx-in" : "");
+    root.setAttribute("aria-hidden", "true");
+    var b = document.createElement("div"); b.className = "onfx-banner onfx-banner-live";
+    var inner = document.createElement("div"); inner.className = "onfx-banner-in";
+    var tag = document.createElement("span"); tag.className = "onfx-banner-tag"; tag.textContent = "📟 온결 전광판";
+    var txt = document.createElement("span"); txt.className = "onfx-banner-text";
+    var typed = document.createElement("span"); typed.className = "onfx-typed";
+    var caret = document.createElement("span"); caret.className = "onfx-caret"; caret.textContent = "▌";
+    txt.appendChild(typed); txt.appendChild(caret);
+    inner.appendChild(tag); inner.appendChild(txt); b.appendChild(inner); root.appendChild(b);
+    (container || document.body).appendChild(root);
+    function setText(t) {
+      t = String(t == null ? "" : t).slice(0, 160);
+      typed.textContent = t;
+    }
+    setText(text);
+    return { live: true, setText: setText, destroy: function () { try { root.remove(); } catch (e) { } } };
+  }
+
   /* ---------- 🎁 럭키박스 (탭하면 팡! 랜덤 칭호 당첨 카드) ---------- */
   function runLuckybox(opts) {
     opts = opts || {};
@@ -758,6 +785,17 @@
       var b = runBanner(text, opts); it.banner = b; return true;
     } catch (e) { return false; }
   }
+  function bannerDirect(text, opts, ch) {
+    ch = ch || "live"; opts = opts || {};
+    text = String(text == null ? "" : text).slice(0, 160);
+    injectCss();
+    var it = getInst(ch);
+    if (it.banner && it.banner.live) { try { it.banner.setText(text); return true; } catch (e) { } }
+    stopBanner(ch);
+    try {
+      var b = runBannerDirect(text, opts); it.banner = b; return true;
+    } catch (e) { return false; }
+  }
   function gsActive(g, now) {
     if (!g || !g.fx_type || !DEFMAP[g.fx_type]) return false;
     if (!g.fx_id) return false;
@@ -781,7 +819,7 @@
     rarity: function (r) { return LUCKY_RAR[r] || LUCKY_RAR.common; },
     rollLucky: pickLucky,
     def: function (id) { return DEFMAP[id] || null; },
-    start: start, stop: stopFx, banner: banner, stopBanner: stopBanner,
+    start: start, stop: stopFx, banner: banner, bannerDirect: bannerDirect, stopBanner: stopBanner,
     isRunning: function (ch) { var it = INST[ch || "live"]; return !!(it && it.fx); },
     hasBanner: function (ch) { var it = INST[ch || "live"]; return !!(it && it.banner); },
     runningType: function (ch) { var it = INST[ch || "live"]; return it && it.fx ? it.fx.type : null; },

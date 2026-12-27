@@ -1151,7 +1151,18 @@ function gsChan(){
  if(!_gsPoll)_gsPoll=setInterval(()=>{if(!document.hidden&&me)loadGS(true)},20000);
 }
 /* ---------- ✨ 관리자 전체 화면 이펙트 · 전광판 · 🎁 럭키박스 · 🧠 실시간 퀴즈 ---------- */
-let _fxSeenId=null,_fxBanSeen=null,_qzSeenId=null,_qzCur=null,_qzSolved=false;
+let _fxSeenId=null,_fxBanSeen=null,_qzSeenId=null,_qzCur=null,_qzSolved=false,_liveBanOn=false,_liveBChan=null,_liveBanOffAt=0;
+/* ---------- 📟 관리자 실시간 타자 미러링 (Realtime Broadcast: ongyeol_live_banner) ---------- */
+function applyLiveBanner(p){
+ if(!window.ONFX||!p)return;
+ const text=String(p.text==null?"":p.text).slice(0,160);
+ if(p.on){_liveBanOn=true;ONFX.bannerDirect(text,{},"live")}
+ else{_liveBanOn=false;_fxBanSeen=null;_liveBanOffAt=Number(p.at)||Date.now();if(ONFX.hasBanner("live"))ONFX.stopBanner("live")}
+}
+function liveBannerChan(){
+ if(_liveBChan)return;
+ try{_liveBChan=sb.channel("ongyeol_live_banner");_liveBChan.on("broadcast",{event:"banner"},({payload})=>applyLiveBanner(payload)).subscribe()}catch(e){}
+}
 function lboxStore(){return ls("lbox",{})||{}}
 function lboxRecord(rec){try{const o=lboxStore();o[rec.fxId]={e:rec.e,t:rec.t,r:rec.r,at:rec.at};const ks=Object.keys(o);if(ks.length>40){ks.sort((a,b)=>(o[a].at||0)-(o[b].at||0));for(let i=0;i<ks.length-40;i++)delete o[ks[i]]}sl("lbox",o);sl("title",{e:rec.e,t:rec.t,r:rec.r,at:Date.now(),src:"luckybox"});if(typeof tab!=="undefined"&&tab==="me"){try{render(1)}catch{}}}catch(e){}}
 function applyGsFx(){
@@ -1169,11 +1180,19 @@ function applyGsFx(){
   if(g.fx_id)_fxSeenId=g.fx_id;
   if(ONFX.isRunning("live"))ONFX.stop("live");
  }
- if(g.fx_banner_on&&String(g.fx_banner_text||"").trim()){
-  const key=String(g.fx_banner_at||"")+"|"+g.fx_banner_text;
-  if(key!==_fxBanSeen){_fxBanSeen=key;ONFX.banner(g.fx_banner_text,{typingMs:95},"live")}
+ if(g.fx_banner_on){
+  const btxt=String(g.fx_banner_text||"");
+  const bat=Date.parse(g.fx_banner_at||"")||0;
+  const key=String(g.fx_banner_at||"")+"|"+btxt+"|"+String(g.fx_banner_on);
+  /* 관리자가 껐기 전에 저장된 늦은 DB 값이면 다시 띄우지 않아요 */
+  if(bat&&bat<_liveBanOffAt)return;
+  if(key!==_fxBanSeen){
+   _fxBanSeen=key;
+   /* 실시간 타자 송출 중에는 Broadcast가 최신 — 뒤늦게 도착한 DB 값으로 되돌리지 않고 그대로 표시 */
+   if(!_liveBanOn)ONFX.bannerDirect(btxt,{},"live");
+  }
  }else{
-  _fxBanSeen=null;
+  _fxBanSeen=null;_liveBanOn=false;
   if(ONFX.hasBanner("live"))ONFX.stopBanner("live");
  }
 }
@@ -1428,7 +1447,7 @@ async function cmtDel(cid,pid){if(!confirm("댓글을 삭제할까요?"))return;
 async function cmtRt(e){const c=e.new;if(c.author==me.id||!FP.some(p=>p.id==c.post_id))return;if(!pf[c.author]){const{data}=await sb.from("profiles").select("*").eq("id",c.author).maybeSingle();if(data)pf[data.id]=data}const a=(FCM[c.post_id]??=[]);if(!a.some(x=>x.id==c.id))a.push(c);feedDraw()}
 /* ---------- 시작 ---------- */
 async function v8Init(){try{const{data}=await sb.from("admins").select("user_id").eq("user_id",me.id).maybeSingle();isAdm=!!data}catch{}
- await Promise.all([loadAnn2(),loadInbox(),loadBdays(),loadGS(true)]);verifyTheme();gsChan();inbChan();autoDark();
+ await Promise.all([loadAnn2(),loadInbox(),loadBdays(),loadGS(true)]);verifyTheme();gsChan();liveBannerChan();inbChan();autoDark();
  inboxPopCheck();setInterval(()=>{if(!document.hidden&&me)loadInbox().then(inboxPopCheck)},25000);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&me)loadInbox().then(inboxPopCheck)});setInterval(autoDark,6e5);setInterval(()=>{if(EVP||document.hidden)return;if(evList().length>1){EVI++;evSlide()}},4200);render();bdToday()}
 document.documentElement.dataset.bs=store.get("bs")||"";window.__v8=1;applyX();
