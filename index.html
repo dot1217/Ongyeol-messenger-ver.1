@@ -364,9 +364,33 @@ function render(force){document.body.classList.toggle("feed",tab=="feed");const 
   <button class="btn g" onclick="window.Notification?Notification.requestPermission().then(r=>toast(r=='granted'?'알림이 켜졌어요':'알림이 차단됨')):toast('이 브라우저는 알림을 지원하지 않아요')">🔔 브라우저 알림 허용</button>
   <button class="btn g" onclick="blockList()">🚫 차단 목록</button><button class="btn g" onclick="fsz()">🔠 글자 크기 변경</button><button class="btn" onclick="tab='badge';render(1)">🏅 내 뱃지 · 업적 ${window._bc?`(${window._bc})`:""}</button><button class="btn g" onclick="evHub()">📅 일정 · 투표 · D-day</button><button class="btn g" onclick="couponUI()">🎁 쿠폰 코드 입력</button>${statusUI()}${statusPresetUI()}${settingsExtra()}<button class="btn g" onclick="backupMe()">💾 설정·메모 백업</button><button class="btn g" onclick="restoreMe()">♻️ 백업에서 복원</button><button class="btn g" onclick="togSug()">💡 빠른 답장 추천 ${ls("sug",true)===false?"(꺼짐)":"(켜짐)"}</button><button class="btn g" onclick="kbHelp()">⌨️ 단축키 보기</button><button class="btn g" onclick="installApp()">📲 홈 화면에 앱 설치</button><button class="btn g" onclick="shareInvite()">🔗 내 초대 링크 공유</button><button class="btn g" onclick="pinSetup()">🔒 앱 잠금 ${ls("pin",null)?"(켜짐)":"(꺼짐)"}</button>${UNL.d?`<button class="btn g" onclick="dgSetup()">🧮 위장 모드 ${ls("dg",null)?"(켜짐)":"(꺼짐)"}</button>`:""}${dndUI()}${decoUI()}<button class="btn g" onclick="sl('notif',!ls('notif',true));toast(ls('notif',true)?'메시지 알림 켜짐':'메시지 알림 꺼짐')">🔔 메시지 알림 켜기/끄기</button>
   <button class="btn g" onclick="sb.auth.signOut().then(()=>location.reload())">로그아웃</button></div>`}
-function filt(){updTitle();window._qv=$("#q")?$("#q").value:(window._qv||"");const q=($("#q")?.value||"").toLowerCase(),el=$("#rl");if(!el)return;
- const pin=ls("pin",[]),hid=ls("hid",[]),nh=rooms.filter(r=>hid.includes(r.id)).length,rs=rooms.filter(r=>r.name.toLowerCase().includes(q)&&(showHid||!hid.includes(r.id))&&rfOk(r,pin)&&!r.rnd).sort((a,b)=>pin.includes(b.id)-pin.includes(a.id));
- el.innerHTML=rs.map(r=>{const un=r.last&&r.last.sender!=me.id&&new Date(r.last.created_at)>new Date(r.read)&&room?.id!=r.id;return`<div class="row ${room?.id==r.id?"on":""}" onclick="openRoom('${r.id}')">${r.group?`<div class="av">👥</div>`:av(r.peer,online.has(r.peer?.id))}<div class="i"><b>${pin.includes(r.id)?"📌 ":""}${esc(r.name)}</b><small>${r.last?(r.last.deleted?"삭제된 메시지":esc(bodyTxt(r.last.body))||attLabel(r.last.image_url)):"새 대화"}</small></div><div class="meta">${r.last?tm(r.last.created_at):""}${un?'<br><i class="dot" style="position:static;display:inline-block">N</i>':""}</div></div>`}).join("")||'<p class="empty" style="padding:30px">친구 탭에서 대화를 시작해 보세요</p>';el.insertAdjacentHTML("afterbegin",qaStrip()+(q?"":recentRow())+evCard()+botRow(q));if(nh)el.insertAdjacentHTML("beforeend",`<p class="sec" style="cursor:pointer" onclick="showHid=!showHid;filt()">${showHid?"숨긴 채팅방 가리기":"숨긴 채팅방 "+nh+"개 보기"}</p>`)}
+function filt(){
+ updTitle();
+ window._qv=$("#q")?$("#q").value:(window._qv||"");
+ const q=String($("#q")?.value||"").toLowerCase(),el=$("#rl");
+ if(!el)return;
+
+ const pinData=ls("pin",[]);
+ const hidData=ls("hid",[]);
+ const pin=Array.isArray(pinData)?pinData:[];
+ const hid=Array.isArray(hidData)?hidData:[];
+ const safeRooms=Array.isArray(rooms)?rooms.filter(r=>r&&typeof r==="object"):[];
+ const nh=safeRooms.filter(r=>hid.includes(r.id)).length;
+ const rs=safeRooms
+  .filter(r=>String(r.name||"").toLowerCase().includes(q)
+    &&(showHid||!hid.includes(r.id))
+    &&rfOk(r,pin)
+    &&!r.rnd)
+  .sort((a,b)=>Number(pin.includes(b.id))-Number(pin.includes(a.id)));
+
+ el.innerHTML=rs.map(r=>{
+  const un=r.last&&r.last.sender!=me.id&&new Date(r.last.created_at)>new Date(r.read)&&room?.id!=r.id;
+  return `<div class="row ${room?.id==r.id?"on":""}" onclick="openRoom('${r.id}')">${r.group?`<div class="av">👥</div>`:av(r.peer,online.has(r.peer?.id))}<div class="i"><b>${pin.includes(r.id)?"📌 ":""}${esc(r.name||"이름 없는 채팅방")}</b><small>${r.last?(r.last.deleted?"삭제된 메시지":esc(bodyTxt(r.last.body))||attLabel(r.last.image_url)):"새 대화"}</small></div><div class="meta">${r.last?tm(r.last.created_at):""}${un?'<br><i class="dot" style="position:static;display:inline-block">N</i>':""}</div></div>`;
+ }).join("")||'<p class="empty" style="padding:30px">친구 탭에서 대화를 시작해 보세요</p>';
+
+ el.insertAdjacentHTML("afterbegin",qaStrip()+(q?"":recentRow())+evCard()+botRow(q));
+ if(nh)el.insertAdjacentHTML("beforeend",`<p class="sec" style="cursor:pointer" onclick="showHid=!showHid;filt()">${showHid?"숨긴 채팅방 가리기":"숨긴 채팅방 "+nh+"개 보기"}</p>`);
+}
 
 /* ---------- 친구 ---------- */
 function addFriend(){if(gate("friends"))return;modal(`<h3>친구 추가</h3><input id="fq" placeholder="@아이디 또는 닉네임 검색"><div id="fr"></div>`);let t;$("#fq").oninput=()=>{clearTimeout(t);t=setTimeout(async()=>{const q=$("#fq").value.trim().replace(/^@/,"").replace(/[%,()]/g,"");if(q.length<2)return $("#fr").innerHTML="";
